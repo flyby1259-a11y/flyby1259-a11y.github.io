@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="googlebot" content="noindex, nofollow">
+    <meta name="color-scheme" content="light">
+    <title>호랑이 매매계산기</title>
+    <style>
+        :root { --primary: #3182ce; --bg: #f7fafc; --dark: #2d3748; --border: #e2e8f0; --accent: #e53e3e; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', 'Malgun Gothic', sans-serif; }
+        body { background: var(--bg); color: var(--dark); padding: 15px 10px calc(15px + env(safe-area-inset-bottom)); line-height: 1.5; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .header { text-align: center; margin-bottom: 15px; }
+        .header .sub-date { font-size: 14px; font-weight: 800; color: #4a5568; margin-bottom: 3px; display: block; }
+        .header h1 { font-size: 28px; font-weight: 900; color: #1a202c; letter-spacing: -1px; margin-bottom: 4px; }
+        .header .sub-contact { font-size: 16px; font-weight: 800; color: #2d3748; display: block; letter-spacing: -0.3px; }
+        
+        .card { background: white; border-radius: 12px; padding: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 15px; border: 1px solid var(--border); }
+        .input-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px; }
+        label { display: block; font-size: 13px; font-weight: 700; color: #4a5568; margin-bottom: 5px; }
+        input { width: 100%; padding: 10px 12px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 16px; outline: none; background: #fdfdfd; }
+        input:focus { border-color: var(--primary); background: #fff; }
+        .sub-info { font-size: 13px; color: var(--primary); font-weight: 700; margin-top: 4px; min-height: 16px; }
+        
+        .btn-calc { width: 100%; padding: 12px; background: var(--dark); color: white; border: none; border-radius: 8px; font-size: 18px; font-weight: 800; cursor: pointer; }
+
+        .result-section { display: none; margin-top: 20px; }
+        .section-title { font-size: 18px; font-weight: 800; color: #2d3748; margin: 20px 0 10px; border-left: 5px solid var(--primary); padding-left: 10px; page-break-after: avoid; }
+        
+        .box { background: white; border-radius: 10px; border: 1px solid var(--border); overflow-x: auto; margin-bottom: 12px; }
+        table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 950px; table-layout: fixed; }
+        th { background: #f8fafc; padding: 10px 6px; border-bottom: 1px solid #cbd5e0; color: #718096; font-weight: 700; }
+        td { padding: 18px 10px; text-align: center; border-bottom: 1px solid #edf2f7; line-height: 1.5; }
+        
+        th:nth-child(1), td:nth-child(1) { width: 55%; text-align: left; padding-left: 10px; }
+        th:nth-child(2), td:nth-child(2) { width: 13%; }
+        th:nth-child(3), td:nth-child(3) { width: 20%; }
+        th:nth-child(4), td:nth-child(4) { width: 12%; }
+
+        .loan-name { font-weight: 800; color: #1a202c; display: block; font-size: 16px; margin-bottom: 3px; }
+        .loan-desc { font-size: 13px; color: #4a5568; }
+        .loan-regs { font-size: 13px; color: #4a5568; margin-top: 2px; }
+        .rate-badge { color: var(--dark); font-weight: bold; }
+
+        .res-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; background: white; overflow: hidden; }
+        .res-header { display: flex; justify-content: space-between; padding: 12px 15px; background: #fcfcfc; border-bottom: 1px solid #f1f1f1; }
+        .res-title { font-size: 16px; font-weight: 800; }
+        .res-val { font-size: 16px; font-weight: 800; color: var(--dark); }
+        .detail-box { padding: 10px 15px; font-size: 14px; }
+        .d-row { display: flex; justify-content: space-between; border-bottom: 1px dashed #f1f1f1; padding: 5px 0; }
+
+        .summary-card { background: white; border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 12px; }
+        .sum-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f1f1f1; font-size: 15px; }
+        .sum-row.total { border-top: 1.5px solid var(--dark); background: #fcfcfc; padding: 11px 5px; font-size: 15px; font-weight: 800; color: var(--dark); align-items: baseline; gap: 8px; }
+        .sum-row.total #sTotal { font-size: 19px; font-weight: 900; letter-spacing: -0.2px; white-space: nowrap; }
+
+        .permit-box { background: #fdfdfd; border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 15px; }
+        .step-item { display: flex; gap: 12px; margin-bottom: 10px; font-size: 15px; color: #4a5568; line-height: 1.5; border-bottom: 1px dashed #eee; padding-bottom: 8px; }
+        .step-num { min-width: 75px; font-weight: 800; color: var(--dark); }
+
+        .repay-line { background: white; padding: 15px 20px; border-radius: 10px; text-align: left; font-size: 16px; font-weight: 700; margin-bottom: 25px; border: 1px solid var(--border); }
+        .repay-line span.total-val { color: var(--dark); font-size: 17px; font-weight: 900; }
+        .repay-line span.detail-val { font-size: 15px; color: #4a5568; margin-left: 10px; font-weight: normal; }
+
+        .guide-box { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 18px; margin-top: 15px; }
+        .guide-title { font-size: 16px; font-weight: 800; color: #2d3748; margin-bottom: 10px; display: block; border-bottom: 2px solid #2d3748; width: fit-content; padding-bottom: 3px; }
+        .guide-text { font-size: 14px; color: #4a5568; line-height: 2.2; margin-bottom: 20px; }
+
+        .footer-note { text-align: center; font-size: 14px; color: #718096; margin-top: 25px; padding-top: 15px; border-top: 1px solid #eee; font-weight: 500; }
+
+        /* 상계주공 4단지 평형 빠른 선택 (드롭다운) */
+        .quick-pick { margin-bottom: 12px; }
+        .qp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 5px; }
+        .qp-head label { margin-bottom: 0; }
+        .qp-note { font-size: 12px; font-weight: 600; color: #718096; text-align: right; }
+        #quickPick {
+            display: block; width: 100%; min-height: 46px; padding: 10px 40px 10px 12px;
+            border: 2px solid #e2e8f0; border-radius: 8px; background-color: #fdfdfd; color: #1a202c;
+            font-size: 16px; font-weight: 700; font-family: inherit; line-height: 1.3; cursor: pointer;
+            appearance: none; -webkit-appearance: none; -moz-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%234a5568' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+            background-repeat: no-repeat; background-position: right 14px center; background-size: 12px 8px;
+            outline: none;
+        }
+        #quickPick:focus { border-color: var(--primary); background-color: #fff; }
+
+        /* 인라인 안내 (alert 대체) */
+        .form-msg { display: none; margin-top: 10px; padding: 9px 12px; border-radius: 8px; background: #fff5f5; border: 1px solid #fed7d7; color: var(--accent); font-size: 14px; font-weight: 700; }
+        .form-msg.show { display: block; }
+
+        /* 대출상품 선택 버튼(PC 기본 모양 유지) 및 선택된 행 표시 */
+        .sel-btn { padding: 8px 14px; cursor: pointer; }
+        .sel-btn.selected { color: #1a4c8b; font-weight: 800; background: #fff; border: 2px solid #3182ce; }
+        #loanTable tr.selected-row td { background: #ebf8ff; box-shadow: inset 0 2px 0 #3182ce, inset 0 -2px 0 #3182ce; }
+        #loanTable tr.selected-row td:first-child { box-shadow: inset 0 2px 0 #3182ce, inset 0 -2px 0 #3182ce, inset 3px 0 0 #3182ce; }
+        #loanTable tr.selected-row td:last-child { box-shadow: inset 0 2px 0 #3182ce, inset 0 -2px 0 #3182ce, inset -3px 0 0 #3182ce; }
+
+        /* 모바일 세로 화면 전용 (PC·인쇄 양식은 그대로 유지) */
+        @media screen and (max-width: 720px) {
+            .input-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .input-box { min-width: 0; }
+            .input-grid input { min-width: 0; }
+
+            .box { overflow-x: visible; background: transparent; border: none; }
+            .box table { display: block; min-width: 0; width: 100%; table-layout: auto; font-size: 14px; }
+            .box thead { display: none; }
+            .box tbody { display: block; }
+
+            #loanTable tr {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto;
+                column-gap: 8px;
+                row-gap: 10px;
+                align-items: center;
+                background: #fff;
+                border: 1.5px solid var(--border);
+                border-radius: 10px;
+                padding: 12px;
+                margin-bottom: 10px;
+                -webkit-tap-highlight-color: rgba(49, 130, 206, 0.15);
+            }
+            #loanTable tr.selectable { cursor: pointer; }
+            #loanTable tr.selectable:active { background: #f0f7ff; }
+            #loanTable td { display: block; width: auto; padding: 0; border-bottom: none; text-align: left; line-height: 1.45; }
+            #loanTable td:nth-child(1) { grid-column: 1 / -1; width: auto; padding-left: 0; }
+            #loanTable td:nth-child(2), #loanTable td:nth-child(3) { width: auto; text-align: left; }
+            #loanTable td:nth-child(2)::before { content: "현재금리"; display: block; font-size: 11px; font-weight: 700; color: #718096; margin-bottom: 2px; }
+            #loanTable td:nth-child(3)::before { content: "대출 가능금액"; display: block; font-size: 11px; font-weight: 700; color: #718096; margin-bottom: 2px; }
+            #loanTable td:nth-child(4) { width: auto; }
+            #loanTable .loan-name { font-size: 16px; margin-bottom: 4px; }
+            #loanTable .loan-desc, #loanTable .loan-regs { font-size: 13px; }
+            #loanTable .amt-text { font-size: 14px; font-weight: 700; white-space: nowrap; }
+
+            #loanTable tr.selected-row td,
+            #loanTable tr.selected-row td:first-child,
+            #loanTable tr.selected-row td:last-child { background: transparent; box-shadow: none; }
+            #loanTable tr.selected-row { background: #ebf8ff; border-color: #3182ce; box-shadow: 0 0 0 1px #3182ce; }
+
+            .sel-btn {
+                min-height: 44px; min-width: 62px; padding: 8px 12px; border-radius: 8px;
+                border: 2px solid #3182ce; background: #fff; color: #2b6cb0;
+                font-size: 15px; font-weight: 800; font-family: inherit; white-space: nowrap;
+            }
+            .sel-btn:active:not(:disabled) { background: #ebf8ff; }
+            .sel-btn:disabled { border-color: #cbd5e0; background: #f7fafc; color: #a0aec0; font-weight: 700; cursor: default; }
+            .sel-btn.selected { background: #fff; color: #1a4c8b; border-color: #1a4c8b; box-shadow: 0 0 0 2px rgba(49, 130, 206, 0.25); }
+        }
+
+        @media print {
+            @page { size: A4 vertical; margin: 10mm 10mm; }
+            body { background: #fff !important; color: #000 !important; padding: 0 !important; font-size: 14px; line-height: 1.4; }
+            .container { max-width: 100% !important; width: 100% !important; }
+            .header .sub-contact { font-size: 14px !important; color: #000 !important; }
+            .card { display: block !important; border: 1px solid #cbd5e0 !important; padding: 12px !important; margin-bottom: 10px !important; box-shadow: none !important; }
+            .input-grid { grid-template-columns: repeat(4, 1fr) !important; gap: 8px !important; margin-bottom: 5px !important; }
+            input { border: 1px solid #cbd5e0 !important; padding: 6px 8px !important; font-size: 13px !important; background: #fff !important; color: #000 !important; }
+            .sub-info { font-size: 11px !important; margin-top: 2px !important; min-height: auto !important; color: #2d3748 !important; }
+            .btn-calc { display: none !important; }
+            .quick-pick, .form-msg { display: none !important; }
+            .result-section { display: block !important; }
+            .box { overflow: visible !important; border: none !important; margin-bottom: 8px; }
+            table { min-width: 100% !important; width: 100% !important; table-layout: fixed; font-size: 13px; }
+            th { padding: 6px 4px !important; background: #f2f2f2 !important; color: #000 !important; border: 1px solid #cbd5e0 !important; font-size: 13px; }
+            td { padding: 8px 4px !important; border: 1px solid #cbd5e0 !important; font-size: 13px; }
+            th:nth-child(1), td:nth-child(1) { width: 70% !important; padding-left: 5px !important; }
+            th:nth-child(2), td:nth-child(2) { width: 12% !important; }
+            th:nth-child(3), td:nth-child(3) { width: 18% !important; }
+            th:nth-child(4), td:nth-child(4) { display: none !important; }
+            .loan-name { font-size: 14px; margin-bottom: 1px; }
+            .loan-desc, .loan-regs { font-size: 12px; }
+            .section-title { font-size: 15px !important; margin: 12px 0 6px !important; }
+            .res-item, .summary-card, .permit-box, .repay-line, .guide-box { page-break-inside: avoid !important; box-shadow: none !important; border: 1px solid #cbd5e0 !important; padding: 10px 12px !important; margin-bottom: 8px !important; }
+            .res-header { padding: 6px 0 !important; }
+            .detail-box { padding: 4px 0 !important; font-size: 13px; }
+            .sum-row { font-size: 13px; padding: 5px 0 !important; }
+            .sum-row.total { font-size: 14px !important; padding: 8px 0 !important; background: #f9f9f9 !important; }
+            .sum-row.total #sTotal { font-size: 16px !important; }
+            .repay-line { font-size: 13px !important; padding: 10px 12px !important; }
+            .repay-line span.total-val { font-size: 14px !important; }
+            .guide-title { font-size: 13px !important; margin-bottom: 5px !important; }
+            .guide-text { font-size: 12px !important; line-height: 1.6 !important; margin-bottom: 8px !important; }
+            .footer-note { font-size: 11px !important; margin-top: 15px !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <span class="sub-date">2026년 12월 최신 규제 (가계부채 대책·스트레스 DSR 3단계) 반영 / 2026. 12월 최신 금리 기준</span>
+        <h1>내집마련 실전 자금 분석 리포트</h1>
+        <span class="sub-contact">호랑이부동산 송이소장 010-7654-8899</span>
+    </div>
+
+    <div class="card">
+        <div class="quick-pick">
+            <div class="qp-head">
+                <label for="quickPick">상계주공 4단지 평형 빠른 선택</label>
+                <span class="qp-note">KB시세 2026-12-14 기준</span>
+            </div>
+            <select id="quickPick">
+                <option value="">직접 입력</option>
+            </select>
+        </div>
+        <div class="input-grid">
+            <div class="input-box"><label>전용면적(m²)</label><input type="number" id="areaIn" oninput="updateUI()"> <div id="pyLabel" class="sub-info"></div></div>
+            <div class="input-box"><label>매매금액(만원)</label><input type="number" id="priceIn" oninput="updateUI()"> <div id="priceLabel" class="sub-info"></div></div>
+            <div class="input-box"><label>KB시세 일반가(만원)</label><input type="number" id="kbIn" placeholder="미입력 시 매매가 적용" oninput="updateUI()"> <div id="kbLabel" class="sub-info"></div></div>
+            <div class="input-box"><label>부부 연소득(만원)</label><input type="number" id="incomeIn" oninput="updateUI()"> <div id="incomeLabel" class="sub-info"></div></div>
+        </div>
+        <button class="btn-calc" onclick="startAnalysis()">자금 분석 시작</button>
+        <div id="formMsg" class="form-msg" role="alert" aria-live="polite"></div>
+    </div>
+
+    <div id="resultArea" class="result-section">
+        
+        <p class="section-title">💡 대출상품 통합비교 (KB시세와 매매가 중 낮은 금액 기준 산정)</p>
+        <div class="box"><table>
+            <thead>
+                <tr>
+                    <th>대출 상품 상세 요건 및 규제 수치</th>
+                    <th>현재금리</th>
+                    <th>대출 가능금액</th>
+                    <th>선택</th>
+                </tr>
+            </thead>
+            <tbody id="loanTable"></tbody>
+        </table></div>
+
+        <p class="section-title">📊 필수 부대비용 상세 내역</p>
+        <div id="taxBox"></div>
+        <div class="res-item">
+            <div class="res-header"><span class="res-title">2. 중개수수료</span><span class="res-val" id="resBroker">0원</span></div>
+            <div class="detail-box"><div class="d-row"><span>매매가 X 요율 0.4% + 부가세</span><span id="detBroker">0원</span></div></div>
+        </div>
+        <div class="res-item">
+            <div class="res-header"><span class="res-title">3. 등기비용</span><span class="res-val" id="resLegal">0원</span></div>
+            <div class="detail-box">
+                <div class="d-row"><span>법무사 법정 기본보수</span><span id="detLegalBase">0원</span></div>
+                <div class="d-row"><span>행정 대행료 및 실비 (신고/채권/공과금 등)</span><span id="detLegalEtc">0원</span></div>
+                <div class="d-row"><span id="bondText">채권 매입할인액</span><span id="bondVal">0원</span></div>
+                <div class="d-row"><span>공과금/증지대/행정 실비 일체</span><span>175,000원</span></div>
+            </div>
+        </div>
+
+        <p class="section-title">🚩 선택된 대출 기준 자금 요약</p>
+        <div class="summary-card">
+            <div class="sum-row"><span>매매금액</span><span id="sPrice">0원</span></div>
+            <div class="sum-row"><span>선택 대출금 <span id="sName" style="font-weight:normal; color:#4a5568;"></span></span><span id="sLoan"> - 0원</span></div>
+            <div class="sum-row"><span>필수 부대비용 합계</span><span id="sFee"> + 0원</span></div>
+            <div class="sum-row total"><span>최종 필요 현금 합계</span><span id="sTotal">0원</span></div>
+        </div>
+
+        <p class="section-title">📍 토지거래허가 절차 안내</p>
+        <div class="permit-box">
+            <div class="step-item"><span class="step-num">STEP 1</span><div style="flex:1;"><b>매매 약정서 작성 & 약정금 입금:</b> 불허 시 반환 특약 명시.</div></div>
+            <div class="step-item"><span class="step-num">STEP 2</span><div style="flex:1;"><b>공동신청서류제출:</b> 토지거래허가신청서, 토지이용계획서, 자금조달계획서 구청 제출</div></div>
+            <div class="step-item"><span class="step-num">STEP 3</span><div style="flex:1;"><b>서류 검토 및 대기:</b> 관할 구청 서류 검토 (평일 기준 15일 소요)</div></div>
+            <div class="step-item"><span class="step-num">STEP 4</span><div style="flex:1;"><b>허가증 교부 및 본계약 체결:</b> 2주 내 (통상 5일 이내) 본계약서 작성 및 계약금 전환.</div></div>
+            <div class="step-item"><span class="step-num">STEP 5</span><div style="flex:1;"><b>잔금 지급 및 입주:</b> 허가일로부터 4개월 이내 대출 실행 및 최종 잔금 납부.</div></div>
+        </div>
+
+        <p class="section-title">📊 월예상상환액 (30년 원리금균등)</p>
+        <div class="repay-line">
+            <span id="rpName">상품명</span> → 월 <span class="total-val" id="rpTotal">0원</span> 예상
+            <span class="detail-val" id="rpDetail">원금 0원 + 이자 0원</span>
+        </div>
+
+        <div class="guide-box">
+            <strong class="guide-title" style="border-bottom-color:#3182ce;">🏠 주거 서비스 및 인테리어 참고비용</strong>
+            <div class="guide-text">
+                · <b>입주청소:</b> <span id="gsPy">24</span>평형 기준 (평당 1.5만) → <span id="gsClean">0원</span><br>
+                · <b>이사비용:</b> 기본 2,000,000원 (이사일, 평형 및 짐에 따라 상이함)<br>
+                · <b>인테리어 비용:</b> 일반(평당 200만) <span id="gsInt1">0원</span> / 고급(평당 230만) <span id="gsInt2">0원</span> 기준<br>
+                · <b>기타비용:</b> 선수관리비, 은행대출설정비용 등 별도 준비 권장
+            </div>
+            
+            <strong class="guide-title" style="border-bottom-color:#38a169;">⭐ 정부대출·세제 혜택의 장점 및 특례 기준</strong>
+            <div class="guide-text">
+                · <b>DSR 미적용:</b> 시중은행과 달리 DSR(40%)을 보지 않아 연소득 대비 한도 확보에 압도적으로 유리합니다.<br>
+                · <b>체증식 상환:</b> 만 40세 미만 고객은 초기에 적게 내는 체증식 선택이 가능하여 초기 자금 부담이 적습니다.<br>
+                · <b>생애최초 주택구입 혜택:</b> 세대원 전원 무주택 생애최초 구입 시, <b>12억 원 이하 주택 취득세 최대 200만 원 감면</b> 혜택이 잔금 시 별도 적용됩니다. (디딤돌 생애최초 최대 2.4억·보금자리론 생애최초 최대 4.2억 한도 우대)<br>
+                · <b>신생아 특례 기간 연장:</b> 주택구입(디딤돌) 특례 혜택은 기본 5년 적용되나, 추가 출산 시 1명당 5년씩 연장되어 <b>최장 15년</b>까지 유지됩니다.<br>
+                · <b>디딤돌 금리 형태:</b> 5년 단위 변동금리 또는 만기까지 고정되는 완전 고정금리 중 선택이 가능합니다.<br>
+                · <b>보금자리론 완벽 고정:</b> 대출받은 날부터 10년~50년 만기 종료 시까지 내내 <b>동일한 고정금리</b>가 안전하게 적용됩니다.
+            </div>
+
+            <strong class="guide-title" style="border-bottom-color:#e53e3e;">⚠️ 토지거래허가구역 및 대출 시 주의사항 (실입주 필수)</strong>
+            <div class="guide-text">
+                · <b>토지거래허가구역 실입주 요건:</b> 토지거래허가구역 내 주택 취득은 오직 '실거주 목적'으로만 허가되므로, <b>매수 즉시 실입주하여 2년간 무조건 실거주</b>해야 합니다. (갭투자 목적의 전세 끼고 매수 및 취득 후 임대·매매 일체 불가능)<br>
+                · <b>기존 집 처분 의무:</b> 1주택자가 토지거래허가 구역 내 주택 취득 시, <b>허가일로부터 6개월 이내</b> 기존 주택을 무조건 처분해야 합니다.<br>
+                · <b>디딤돌 대출 실거주:</b> 일반/신생아/신혼 공통으로 대출 실행일로부터 <b>1개월 이내 전입 및 2년 이상 실거주</b>가 필수 법적 의무입니다.<br>
+                · <b>보금자리론 전입규정:</b> 수도권 및 규제지역의 경우 대출 실행 후 <b>6개월 이내에 전입을 완료하고 입증서류를 제출</b>해야 합니다.<br>
+                · <b>양도세 비과세 실거주 구분:</b> 1주택자 2년 실거주 요건은 양도세 비과세를 받기 위한 세법 규정이므로 정책대출 전입 규정과 반드시 구분해야 합니다.<br>
+                · <b>KB시세 기준 한도 산정:</b> 대출 한도는 실매매가가 아닌 <b>[KB시세 일반평균가]와 [매매가] 중 낮은 금액</b>을 기준으로 산정되므로 매매가보다 KB시세가 낮으면 대출 가능액이 줄어듭니다.<br>
+                · <b>방공제 위험:</b> MCI/MCG 미가입 혹은 가입 제한 시 서울/수도권 약 5,500만원 내외가 대출 한도에서 차감됩니다.
+            </div>
+        </div>
+
+        <div class="footer-note">
+            본 리포트는 상담 참고용이며 최종 대출 승인 금액 및 부대비용은 개인의 신용도와 거래 시점에 따라 달라질 수 있으므로,<br>
+            반드시 해당 금융기관 및 관할 구청을 통해 최종 확인하시기 바랍니다.
+        </div>
+    </div>
+</div>
+
+<script>
+    let P = 0, F = 0, dedicatedM2 = 0, baseP = 0;
+    let LOAN_DATA = [];
+
+    /* 상계주공 4단지 KB시세 (2026-12-14 기준) */
+    const DANJI = [
+        { label: '13평형', area: '45㎡',   m2: 45,  price: 40000 },
+        { label: '17평형', area: '58C㎡',  m2: 58,  price: 57000 },
+        { label: '20평형', area: '69㎡',   m2: 69,  price: 66000 },
+        { label: '23평형', area: '76B㎡',  m2: 76,  price: 70000 },
+        { label: '24평형', area: '80㎡',   m2: 80,  price: 70000 },
+        { label: '26평형', area: '88㎡',   m2: 88,  price: 72000 },
+        { label: '29평형', area: '97A㎡',  m2: 97,  price: 82000 },
+        { label: '30평형', area: '99B㎡',  m2: 99,  price: 83000 },
+        { label: '33평형', area: '111B㎡', m2: 111, price: 85000 },
+        { label: '35평형', area: '118㎡',  m2: 118, price: 86000 }
+    ];
+
+    function format(n) { return Math.round(n || 0).toLocaleString() + '원'; }
+    function toEok(n) {
+        if(!n || n === 0) return '0원';
+        const e = Math.floor(n / 100000000);
+        const m = Math.floor((n % 100000000) / 10000);
+        return (e > 0 ? e + '억 ' : '') + (m > 0 ? m.toLocaleString() + '만 ' : '') + '원';
+    }
+
+    /* ---------- 상계주공 4단지 평형 빠른 선택 드롭다운 ---------- */
+    function shortPrice(man) {
+        const eok = Math.floor(man / 10000);
+        const rest = man % 10000;
+        return (eok ? eok + '억' : '') + (rest ? (eok ? ' ' : '') + rest.toLocaleString() + '만' : '');
+    }
+    function showMsg(t) {
+        const el = document.getElementById('formMsg');
+        el.innerText = t;
+        el.className = 'form-msg show';
+    }
+    function hideMsg() {
+        const el = document.getElementById('formMsg');
+        if (el && el.className.indexOf('show') >= 0) { el.innerText = ''; el.className = 'form-msg'; }
+    }
+
+    const quickPick = document.getElementById('quickPick');
+    DANJI.forEach(function (d, i) {
+        const o = document.createElement('option');
+        o.value = String(i);
+        o.textContent = d.label + ' · ' + d.area + ' · ' + shortPrice(d.price);
+        quickPick.appendChild(o);
+    });
+    quickPick.addEventListener('change', function () {
+        if (quickPick.value === '') {
+            document.getElementById('areaIn').focus();
+            return;
+        }
+        const d = DANJI[Number(quickPick.value)];
+        document.getElementById('areaIn').value = d.m2;
+        document.getElementById('kbIn').value = d.price;
+        hideMsg();
+        updateUI();
+    });
+    ['areaIn', 'kbIn'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', function () {
+            if (quickPick.value !== '') quickPick.value = '';
+        });
+    });
+
+    function calcLegalFee(price) {
+        const p = price;
+        let basicFee = 0;
+        if (p <= 10000000) basicFee = 100000;
+        else if (p <= 50000000) basicFee = 100000 + (p - 10000000) * (11/10000);
+        else if (p <= 100000000) basicFee = 144000 + (p - 50000000) * (10/10000);
+        else if (p <= 300000000) basicFee = 194000 + (p - 100000000) * (9/10000);
+        else if (p <= 500000000) basicFee = 374000 + (p - 300000000) * (8/10000);
+        else if (p <= 1000000000) basicFee = 534000 + (p - 500000000) * (7/10000);
+        else basicFee = 884000 + (p - 1000000000) * (5/10000);
+        const agencyFees = 190000; 
+        return { base: basicFee, etc: agencyFees, total: (basicFee + agencyFees) * 1.1 };
+    }
+
+    function updateUI() {
+        hideMsg();
+        const m = document.getElementById('areaIn').value;
+        const p = document.getElementById('priceIn').value;
+        const kb = document.getElementById('kbIn').value;
+        const i = document.getElementById('incomeIn').value;
+        if(m > 0) {
+            const py = (m * 0.3025).toFixed(1);
+            document.getElementById('pyLabel').innerText = `(전용 ${py}평 / 공급 약 ${Math.round(py*1.35)}평형)`;
+        } else document.getElementById('pyLabel').innerText = '';
+        document.getElementById('priceLabel').innerText = p > 0 ? toEok(p * 10000) : '';
+        document.getElementById('kbLabel').innerText = kb > 0 ? toEok(kb * 10000) : (p > 0 ? '(매매가와 동일 적용)' : '');
+        document.getElementById('incomeLabel').innerText = i > 0 ? toEok(i * 10000) : '';
+    }
+
+    function startAnalysis() {
+        dedicatedM2 = parseFloat(document.getElementById('areaIn').value);
+        const pMan = parseFloat(document.getElementById('priceIn').value);
+        const kbMan = parseFloat(document.getElementById('kbIn').value) || pMan;
+        const incomeIn = parseFloat(document.getElementById('incomeIn').value) || 0;
+
+        if (!dedicatedM2 || !pMan) {
+            if (!(dedicatedM2 > 0) && !(pMan > 0)) showMsg("전용면적과 매매금액을 입력하세요.");
+            else if (!(dedicatedM2 > 0)) showMsg("전용면적(m²)을 입력하세요.");
+            else showMsg("매매금액(만원)을 입력하세요.");
+            (dedicatedM2 > 0 ? document.getElementById('priceIn') : document.getElementById('areaIn')).focus();
+            return;
+        }
+        hideMsg();
+        P = pMan * 10000;
+        
+        const baseMan = Math.min(pMan, kbMan);
+        baseP = baseMan * 10000;
+
+        const dBase30 = (incomeIn <= 2000) ? 3.10 : (incomeIn <= 4000 ? 3.45 : (incomeIn <= 7000 ? 3.80 : 4.15));
+        const bankLimit = (baseMan <= 150000) ? 600000000 : (baseMan <= 250000 ? 400000000 : 200000000);
+        
+        const data = [
+            { name:'시중은행 일반', target:'무주택·1주택(처분조건)', inc:'제한 없음', txtLim:'15억 이하 6억 / 15~25억 4억 / 25억 초과 2억', regs:'LTV 40%·DTI 50% / 스트레스 금리 3.0%p 가산 DSR 적용', r:5.10, rateTxt:'4.80~5.80%', amt: Math.min(baseP * 0.4, bankLimit), pass: true },
+            { name:'시중은행 생애최초', target:'세대원 전원 무주택', inc:'제한 없음', txtLim:'15억 이하 6억 / 15~25억 4억 / 25억 초과 2억', regs:'LTV 70% 고정·DTI 60% / 스트레스 금리 3.0%p 가산 DSR 적용', r:5.10, rateTxt:'4.80~5.80%', amt: Math.min(baseP * 0.7, bankLimit), pass: true },
+            { name:'보금자리론 일반', target:'무주택·1주택(처분조건)', inc:'7천만원 이하', txtLim:'최대 3.6억원 / 주택 6억 이하', regs:'LTV 70% / DTI 60% / DSR 미적용 (2026.12 동결 기준)', r:5.20, rateTxt:'5.00~5.30%', amt: Math.min(baseP * 0.7, 360000000), pass: (incomeIn <= 7000 && baseMan <= 60000) },
+            { name:'보금자리론 생애최초', target:'생애첫 구입', inc:'7천만원 이하', txtLim:'최대 4.2억원 / 주택 6억 이하', regs:'LTV 70% / DTI 60% / DSR 미적용 (2026.12 동결 기준)', r:5.20, rateTxt:'5.00~5.30%', amt: Math.min(baseP * 0.7, 420000000), pass: (incomeIn <= 7000 && baseMan <= 60000) },
+            { name:'보금자리론 다자녀', target:'미성년 자녀 2인 이상', inc:'1억원 이하', txtLim:'최대 4.0억원 / 주택 6억 이하', regs:'LTV 70% / DTI 60% / DSR 미적용 (2자녀 0.5%p·3자녀 0.7%p 우대)', r:4.70, rateTxt:'4.30~4.80%', amt: Math.min(baseP * 0.7, 400000000), pass: (incomeIn <= 10000 && baseMan <= 60000) },
+            { name:'디딤돌 대출 (일반)', target:'무주택 세대주', inc:'6천만원 이하', txtLim:'최대 2.0억원 / 주택 5억 이하', regs:'LTV 70% / DTI 60% / DSR 미적용 (순자산 5.11억 이하)', r:dBase30, rateTxt:'2.85~3.80%', amt: Math.min(baseP * 0.7, 200000000), pass: (incomeIn <= 6000 && baseMan <= 50000 && dedicatedM2 <= 85) },
+            { name:'디딤돌 (생애최초)', target:'생애첫 구입', inc:'7천만원 이하', txtLim:'최대 2.4억원 / 주택 5억 이하', regs:'수도권·규제지역 LTV 70% (비규제 80%) / DTI 60% / DSR 미적용', r:Math.max(1.50, dBase30 - 0.20), rateTxt:'2.65~3.60%', amt: Math.min(baseP * 0.7, 240000000), pass: (incomeIn <= 7000 && baseMan <= 50000 && dedicatedM2 <= 85) },
+            { name:'디딤돌 (신혼부부)', target:'혼인 7년 이내 신혼', inc:'8.5천만원 이하', txtLim:'최대 3.2억원 / 주택 6억 이하', regs:'LTV 70% / DTI 60% / DSR 미적용 (우대 적용 시 최저 1.5%)', r:Math.max(1.50, dBase30 - 0.20), rateTxt:'2.55~3.85%', amt: Math.min(baseP * 0.7, 320000000), pass: (incomeIn <= 8500 && baseMan <= 60000 && dedicatedM2 <= 85) },
+            { name:'디딤돌 (다자녀)', target:'2자녀 이상 무주택', inc:'7천만원 이하', txtLim:'최대 3.2억원 / 주택 6억 이하', regs:'LTV 70% / DTI 60% / DSR 미적용 (2자녀 0.5%p·3자녀 0.7%p 우대)', r:Math.max(1.50, dBase30 - 0.50), rateTxt:'2.15~3.30%', amt: Math.min(baseP * 0.7, 320000000), pass: (incomeIn <= 7000 && baseMan <= 60000 && dedicatedM2 <= 85) },
+            { name:'디딤돌 (신생아)', target:'2년 내 출산 가구', inc:'2억원 이하 (1인 1.3억)', txtLim:'최대 4.0억원 / 주택 9억 이하', regs:'수도권·규제지역 LTV 70% (비규제 생애최초 80%) / DSR 미적용', r:2.65, rateTxt:'1.80~4.50%', amt: Math.min(baseP * 0.7, 400000000), pass: (incomeIn <= 20000 && baseMan <= 90000 && dedicatedM2 <= 85) }
+        ];
+
+        const table = document.getElementById('loanTable');
+        table.innerHTML = '';
+        LOAN_DATA = data;
+        data.forEach((x, idx) => {
+            const tr = document.createElement('tr');
+            tr.dataset.idx = String(idx);
+            tr.innerHTML = `
+                <td><span class="loan-name">${x.name}</span><div class="loan-desc">[대상] ${x.target} | [소득] ${x.inc} | [한도] ${x.txtLim}</div><div class="loan-regs">${x.regs}</div></td>
+                <td><span class="rate-badge">${x.rateTxt}</span></td>
+                <td><span class="amt-text">${x.pass ? format(x.amt) : '<span style="color:red; font-weight:800;">조건초과</span>'}</span></td>
+                <td><button type="button" class="sel-btn" data-idx="${idx}" aria-pressed="false" ${x.pass?'':'disabled'}>선택</button></td>
+            `;
+            if (x.pass) {
+                tr.classList.add('selectable');
+                tr.addEventListener('click', function () { selectLoanByIdx(idx); });
+            }
+            table.appendChild(tr);
+        });
+
+        let tRate = 0.01;
+        let taxDesc = "취득세 (1주택 1%)";
+        if (pMan > 60000 && pMan <= 90000) {
+            tRate = (pMan / 10000 * 2 / 3 - 3) / 100;
+            taxDesc = `취득세 (산식: (매매가 × 2/3 - 3) / 100 = ${(tRate*100).toFixed(2)}%)`;
+        } else if (pMan > 90000) { tRate = 0.03; taxDesc = "취득세 (1주택 3%)"; }
+        
+        const acq = P * tRate;
+        const edu = acq * 0.1;
+        const taxT = acq + edu + (dedicatedM2 > 85 ? P * 0.002 : 0);
+        document.getElementById('taxBox').innerHTML = `<div class="res-item"><div class="res-header"><span class="res-title">1. 필수 세금</span><span class="res-val">${format(taxT)}</span></div><div class="detail-box"><div class="d-row"><span>${taxDesc}</span><span>${format(acq)}</span></div><div class="d-row"><span>지방교육세 (취득세의 10%)</span><span>${format(edu)}</span></div></div></div>`;
+        
+        const bFee = (P * 0.004) * 1.1; 
+        document.getElementById('resBroker').innerText = format(bFee);
+        document.getElementById('detBroker').innerText = format(bFee);
+
+        const legalResult = calcLegalFee(P);
+        const bRate = (pMan > 60000) ? 0.031 : 0.026;
+        const bAmt = P * bRate;
+        const bLoss = Math.floor(bAmt * 0.14);
+        F = taxT + bFee + 175000 + bLoss + legalResult.total;
+        
+        document.getElementById('resLegal').innerText = format(175000 + bLoss + legalResult.total);
+        document.getElementById('detLegalBase').innerText = format(legalResult.base);
+        document.getElementById('detLegalEtc').innerText = format(legalResult.etc);
+        document.getElementById('bondText').innerText = `채권 매입할인액: 매매가(${format(P)}) × 요율(${(bRate*100).toFixed(1)}%) = 매입액(${format(bAmt)}) × 할인율 14%`;
+        document.getElementById('bondVal').innerText = format(bLoss);
+
+        const supplyPy = Math.round((dedicatedM2 * 0.3025) * 1.35);
+        document.getElementById('gsPy').innerText = supplyPy;
+        document.getElementById('gsClean').innerText = format(supplyPy * 15000);
+        document.getElementById('gsInt1').innerText = format(supplyPy * 2000000);
+        document.getElementById('gsInt2').innerText = format(supplyPy * 2300000);
+
+        document.getElementById('resultArea').style.display = 'block';
+        selLoan(data[0].amt, data[0].name, data[0].r, 0);
+    }
+
+    function selectLoanByIdx(idx) {
+        const x = LOAN_DATA[idx];
+        if (!x || !x.pass) return;
+        selLoan(x.amt, x.name, x.r, idx);
+    }
+
+    function selLoan(amt, name, rate, idx) {
+        document.getElementById('sPrice').innerText = toEok(P);
+        document.getElementById('sLoan').innerText = ' - ' + toEok(amt);
+        document.getElementById('sName').innerText = `(${name})`;
+        document.getElementById('sFee').innerText = ' + ' + format(F);
+        const finalCash = (P - amt) + F;
+        document.getElementById('sTotal').innerText = toEok(finalCash);
+
+        const mR = rate / 1200;
+        const rep = amt > 0 ? (amt * mR * Math.pow(1+mR, 360)) / (Math.pow(1+mR, 360)-1) : 0;
+        document.getElementById('rpName').innerText = name;
+        document.getElementById('rpTotal').innerText = Math.round(rep).toLocaleString() + '원';
+        document.getElementById('rpDetail').innerText = `원금 ${Math.round(rep - (amt*mR)).toLocaleString()}원 + 이자 ${Math.round(amt*mR).toLocaleString()}원`;
+
+        if (idx === undefined || idx === null) {
+            idx = LOAN_DATA.findIndex(function (d) { return d.name === name; });
+        }
+        const rows = document.querySelectorAll('#loanTable tr');
+        rows.forEach(function (tr, i) {
+            const btn = tr.querySelector('.sel-btn');
+            const on = (i === idx);
+            tr.classList.toggle('selected-row', on);
+            if (btn) {
+                btn.classList.toggle('selected', on);
+                btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+                if (!btn.disabled) btn.innerText = on ? '선택됨' : '선택';
+            }
+        });
+    }
+</script>
+</body>
+</html>

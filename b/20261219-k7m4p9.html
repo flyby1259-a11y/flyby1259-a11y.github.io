@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<title>오늘 보신 상계주공 매물 브리핑</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; }
+  [hidden] { display: none !important; }
+
+  :root {
+    color-scheme: light;
+    --ground: #F7F4EF;
+    --card: #FFFFFF;
+    --fill: #F2EDE6;
+    --text: #1C1917;
+    --quiet: #6B6259;
+    --faint: #9A8F83;
+    --brand: #B4430F;
+    --key: #B4430F;
+    --on-key: #FFFFFF;
+    --on-key-quiet: rgba(255, 255, 255, .9);
+    --radius: 20px;
+    --radius-s: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --ground: #12100E;
+      --card: #1C1917;
+      --fill: #2A2420;
+      --text: #F5F1EB;
+      --quiet: #BDB3A8;
+      --faint: #8B8177;
+      --brand: #FDBA74;
+      --key: #FDBA74;
+      --on-key: #1C120A;
+      --on-key-quiet: rgba(28, 18, 10, .74);
+    }
+  }
+
+  body {
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.58;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 6px; }
+  .glyph { display: inline-block; vertical-align: middle; flex: none; }
+
+  .shell {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 18px 16px calc(40px + env(safe-area-inset-bottom));
+  }
+  @media (min-width: 760px) {
+    .shell { padding-top: 36px; }
+  }
+
+  .card { background: var(--card); border-radius: var(--radius); }
+
+  /* ───── 상단 헤더 ───── */
+  .hero { padding: 22px 18px 18px; }
+  .brand { margin: 0; font-size: 13.5px; font-weight: 700; line-height: 1.4; color: var(--brand); }
+  h1 {
+    margin: 8px 0 0;
+    font-family: Jua, Pretendard, sans-serif;
+    font-weight: 400;
+    font-size: clamp(28px, 8vw, 38px);
+    line-height: 1.22;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .meta { margin: 12px 0 0; font-size: 14px; font-weight: 600; line-height: 1.45; color: var(--quiet); }
+  .lead { margin: 8px 0 0; font-size: 15px; line-height: 1.6; }
+
+  .calls { margin-top: 18px; }
+  .call {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 58px;
+    padding: 9px 14px;
+    border-radius: var(--radius-s);
+    background: var(--fill);
+    color: var(--text);
+    text-decoration: none;
+    transition: transform .12s ease-out;
+  }
+  .call:active { transform: scale(.97); }
+  .call.primary { background: var(--key); color: var(--on-key); }
+  .call .glyph { width: 18px; height: 18px; }
+  .c-txt { display: flex; flex-direction: column; min-width: 0; }
+  .c-lbl { font-size: 11.5px; font-weight: 600; line-height: 1.3; color: var(--quiet); }
+  .primary .c-lbl { color: var(--on-key-quiet); }
+  .c-num { font-size: 15px; font-weight: 800; line-height: 1.32; letter-spacing: -0.01em; white-space: nowrap; }
+
+  /* ───── 섹션 공통 ───── */
+  .sec { margin-top: 30px; }
+  .sec-head { margin: 0 4px 10px; }
+  .sec-title {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 0;
+    font-family: Jua, Pretendard, sans-serif;
+    font-weight: 400;
+    font-size: 21px;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .sec-no { flex: none; font-family: Jua, Pretendard, sans-serif; font-size: 15px; color: var(--brand); }
+  .sec-sub { margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: var(--quiet); }
+
+  /* ───── 01 오늘 보신 5개 매물 ───── */
+  .list-card { padding: 4px 16px 8px; }
+  .listings { list-style: none; margin: 0; padding: 0; }
+  .item { padding: 12px 0; }
+  .i-head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 7px; row-gap: 1px; }
+  .i-no { flex: none; font-family: Jua, Pretendard, sans-serif; font-size: 16px; line-height: 1.1; color: var(--brand); }
+  .i-name { margin: 0; font-size: 15px; font-weight: 800; line-height: 1.4; letter-spacing: -0.01em; }
+  .i-price { margin: 0 0 0 auto; font-size: 15px; font-weight: 800; line-height: 1.4; letter-spacing: -0.02em; white-space: nowrap; }
+  .i-price .u { margin-left: 2px; font-size: .68em; font-weight: 700; color: var(--quiet); }
+  .i-meta { margin: 3px 0 0; padding-left: 17px; font-size: 13px; line-height: 1.5; color: var(--quiet); }
+  .i-note { margin: 1px 0 0; padding-left: 17px; font-size: 13.5px; line-height: 1.5; }
+
+  /* ───── 02 오늘 보신 단지 재건축 ───── */
+  .danji-card { padding: 2px 16px; }
+  .danji { padding: 13px 0; border-top: 1px solid var(--fill); }
+  .danji:first-child { border-top: 0; }
+  .d-top { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; }
+  .d-badge {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--brand);
+    color: var(--on-key);
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  .d-stage { margin: 0; font-size: 15px; font-weight: 800; line-height: 1.4; letter-spacing: -0.01em; }
+  .d-detail { margin: 4px 0 0 0; font-size: 13px; line-height: 1.5; color: var(--quiet); }
+  .d-point { margin: 4px 0 0 0; font-size: 13.5px; line-height: 1.5; font-weight: 600; }
+  .d-point b { font-weight: 800; color: var(--brand); }
+  .d-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 36px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.35;
+    text-decoration: none;
+    transition: transform .12s ease-out;
+  }
+  .chip:active { transform: scale(.97); }
+
+  /* ───── 03 자금 로드맵 (한눈에) ───── */
+  .glance { padding: 4px 16px 8px; }
+  .g-row { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; row-gap: 1px; padding: 10px 0; border-top: 1px solid var(--fill); }
+  .g-row:first-child { border-top: 0; }
+  .g-k { flex: none; width: 92px; margin: 0; font-size: 13px; font-weight: 800; line-height: 1.45; }
+  .g-v { flex: 1 1 170px; min-width: 0; margin: 0; font-size: 13px; line-height: 1.55; color: var(--quiet); }
+  .g-v b { color: var(--text); font-weight: 800; }
+  .block-foot { margin: 8px 4px 0; font-size: 12px; line-height: 1.55; color: var(--quiet); }
+
+  /* ───── 04 핵심 유의사항 ───── */
+  .check-card { padding: 4px 16px 8px; }
+  .check-list { list-style: none; margin: 0; padding: 0; }
+  .check-item { padding: 11px 0; border-top: 1px solid var(--fill); }
+  .check-item:first-child { border-top: 0; }
+  .chk-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+  .chk-title { margin: 0; font-size: 14.5px; font-weight: 800; line-height: 1.4; letter-spacing: -0.01em; }
+  .chk-tag { padding: 2px 8px; border-radius: 999px; background: var(--fill); font-size: 11.5px; font-weight: 700; line-height: 1.45; color: var(--quiet); }
+  .chk-text { margin: 3px 0 0; font-size: 13px; line-height: 1.55; color: var(--quiet); }
+
+  /* ───── 05 링크 목록 ───── */
+  .links-card { padding: 4px 16px; }
+  .link-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 58px;
+    padding: 11px 0;
+    text-decoration: none;
+    color: var(--text);
+    transition: transform .12s ease-out, opacity .12s ease-out;
+  }
+  .link-row:active { transform: scale(.985); opacity: .86; }
+  .l-body { flex: 1 1 auto; min-width: 0; }
+  .l-name { display: block; font-size: 14.5px; font-weight: 800; line-height: 1.38; letter-spacing: -0.01em; }
+  .l-sub { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.45; color: var(--quiet); }
+  .chev-r { width: 18px; height: 18px; color: var(--faint); }
+
+  /* ───── 마무리 인사 · 전화 ───── */
+  .cta { margin-top: 30px; padding: 22px 18px 18px; }
+  .cta-title { margin: 0; font-family: Jua, Pretendard, sans-serif; font-weight: 400; font-size: 22px; line-height: 1.32; letter-spacing: -0.01em; text-wrap: balance; }
+  .cta-text { margin: 7px 0 0; font-size: 14.5px; line-height: 1.6; }
+  .cta .calls { margin-top: 15px; }
+
+  /* ───── 푸터 ───── */
+  .foot { margin-top: 26px; padding: 0 4px; }
+  .foot-office { margin: 0; font-size: 13.5px; font-weight: 800; line-height: 1.45; }
+  .foot-addr { display: flex; align-items: flex-start; gap: 5px; margin: 4px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--quiet); }
+  .foot-addr .glyph { width: 15px; height: 15px; margin-top: 2px; }
+  .foot-note { margin: 10px 0 0; font-size: 12px; line-height: 1.55; color: var(--quiet); }
+
+  /* ───── 열람 기간 종료 화면 ───── */
+  .expired-note { margin: 6px 0 0; font-size: 13px; line-height: 1.55; color: var(--quiet); }
+
+  @media (max-width: 340px) {
+    .i-no { display: none; }
+    .i-name, .i-price { font-size: 14px; }
+    .i-meta, .i-note { padding-left: 0; }
+    .g-k { width: 80px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="glyph-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+  </symbol>
+  <symbol id="glyph-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="9 18 15 12 9 6"/>
+  </symbol>
+  <symbol id="glyph-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/>
+    <circle cx="12" cy="10" r="3"/>
+  </symbol>
+</svg>
+
+<div class="shell" id="live" hidden>
+
+  <!-- ═══════════ 상단 헤더 ═══════════ -->
+  <header class="card hero">
+    <p class="brand">상계주공 호랑이 공인중개사사무소</p>
+    <h1>오늘 보신 상계주공 매물 브리핑</h1>
+    <p class="meta">2026.12.19(토) 임장 브리핑 · 함께 본 5곳</p>
+    <p class="lead">오늘 함께 보신 다섯 곳을 보기 쉽게 정리했습니다. 단지별 재건축 현황은 공개된 내용만 간단히 담았습니다.</p>
+    <div class="calls">
+      <a class="call primary" href="tel:01076548899">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
+        <span class="c-txt"><span class="c-lbl">송이소장 전화</span><span class="c-num">010-7654-8899</span></span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ═══════════ 01 오늘 보신 5개 매물 ═══════════ -->
+    <section class="sec" aria-labelledby="sec-01">
+      <div class="sec-head">
+        <h2 class="sec-title" id="sec-01"><span class="sec-no">01</span>오늘 보신 5개 매물</h2>
+        <p class="sec-sub">매매가와 컨디션을 비교해 보실 수 있습니다.</p>
+      </div>
+
+      <div class="card list-card">
+        <ol class="listings">
+          <li class="item">
+            <div class="i-head">
+              <span class="i-no" aria-hidden="true">1</span>
+              <h3 class="i-name">상계주공 4단지 403동 6층</h3>
+              <p class="i-price" aria-label="매매가 4억 4,000만 원">4억 4,000만<span class="u">원</span></p>
+            </div>
+            <p class="i-meta">13평 · 예전 올수리</p>
+            <p class="i-note">가장 부담 적은 예산</p>
+          </li>
+          <li class="item">
+            <div class="i-head">
+              <span class="i-no" aria-hidden="true">2</span>
+              <h3 class="i-name">상계주공 4단지 402동 9층</h3>
+              <p class="i-price" aria-label="매매가 5억 6,000만 원">5억 6,000만<span class="u">원</span></p>
+            </div>
+            <p class="i-meta">상가동 탑층 · 신규 올수리</p>
+            <p class="i-note">바로 입주·신축급 컨디션</p>
+          </li>
+          <li class="item">
+            <div class="i-head">
+              <span class="i-no" aria-hidden="true">3</span>
+              <h3 class="i-name">상계주공 2단지 202동 9층</h3>
+              <p class="i-price" aria-label="매매가 5억 3,000만 원">5억 3,000만<span class="u">원</span></p>
+            </div>
+            <p class="i-meta">상가동 탑층 · 원조(기본)</p>
+            <p class="i-note">수리 감안해도 가격 메리트</p>
+          </li>
+          <li class="item">
+            <div class="i-head">
+              <span class="i-no" aria-hidden="true">4</span>
+              <h3 class="i-name">상계주공 1단지 103동 7층</h3>
+              <p class="i-price" aria-label="매매가 6억 원">6억<span class="u">원</span></p>
+            </div>
+            <p class="i-meta">17평 · 기본 깔끔</p>
+            <p class="i-note">평형 넓고 최근 추진위 승인 단지</p>
+          </li>
+          <li class="item">
+            <div class="i-head">
+              <span class="i-no" aria-hidden="true">5</span>
+              <h3 class="i-name">상계주공 6단지 606동 3층</h3>
+              <p class="i-price" aria-label="매매가 5억 4,000만 원">5억 4,000만<span class="u">원</span></p>
+            </div>
+            <p class="i-meta">13평 · 최신 수리</p>
+            <p class="i-note">노원역 역세권·정비계획 공람 단지</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ═══════════ 02 오늘 보신 단지 재건축 (1·2·4·6단지만) ═══════════ -->
+    <section class="sec" aria-labelledby="sec-02">
+      <div class="sec-head">
+        <h2 class="sec-title" id="sec-02"><span class="sec-no">02</span>오늘 보신 단지 재건축</h2>
+        <p class="sec-sub">2026년 12월 기준 · 오늘 보신 1·2·4·6단지만 정리했습니다.</p>
+      </div>
+
+      <div class="card danji-card">
+        <div class="danji">
+          <div class="d-top">
+            <span class="d-badge">6단지</span>
+            <h3 class="d-stage">정비계획 공람 · 추진위</h3>
+          </div>
+          <p class="d-detail">최고 59층 · 3,573세대 · 노원역 초역세권</p>
+          <p class="d-point">추정비례율 <b>105%</b> · 13평→59㎡ 추정분담금 <b>약 4억 4,800만</b></p>
+          <div class="d-links">
+            <a class="chip" href="https://youtube.com/shorts/RGPqf09peJE">▶ 정비계획 쇼츠</a>
+            <a class="chip" href="https://blog.naver.com/flyby1259/224470254634">블로그 · 59층 정비계획안 정리</a>
+          </div>
+        </div>
+
+        <div class="danji">
+          <div class="d-top">
+            <span class="d-badge">1단지</span>
+            <h3 class="d-stage">추진위원회 구성 승인</h3>
+          </div>
+          <p class="d-detail">2026.12.11 승인 · 최고 37층 · 2,427세대 목표</p>
+          <p class="d-point">비례율·분담금 미공개 <span class="d-detail">(추정 단계)</span></p>
+          <div class="d-links">
+            <a class="chip" href="https://blog.naver.com/flyby1259/224518552870">블로그 · 1단지 추진위 승인 소식</a>
+          </div>
+        </div>
+
+        <div class="danji">
+          <div class="d-top">
+            <span class="d-badge">2단지</span>
+            <h3 class="d-stage">안전진단 통과</h3>
+          </div>
+          <p class="d-point">비례율·분담금 미공개</p>
+          <div class="d-links">
+            <a class="chip" href="https://blog.naver.com/flyby1259/224446529756">블로그 · 2·6·7단지 인허가 속도 비교</a>
+          </div>
+        </div>
+
+        <div class="danji">
+          <div class="d-top">
+            <span class="d-badge">4단지</span>
+            <h3 class="d-stage">안전진단 통과</h3>
+          </div>
+          <p class="d-point">비례율·분담금 미공개</p>
+          <div class="d-links">
+            <a class="chip" href="https://blog.naver.com/flyby1259/224506978409">블로그 · 13평 vs 17평 비교</a>
+            <a class="chip" href="https://youtube.com/shorts/YX4m7Xj7spQ">▶ 13평 vs 17평 쇼츠</a>
+          </div>
+        </div>
+      </div>
+      <p class="block-foot">※ 비례율·추정분담금은 공개 시점 추정치로, 공사비·분양가에 따라 변동될 수 있습니다. <a href="https://youtube.com/shorts/TanJeaFY5PY">노원구 16개 단지 재건축 동향 쇼츠 보기 ▶</a></p>
+    </section>
+
+    <!-- ═══════════ 03 자금 로드맵 (핵심만) ═══════════ -->
+    <section class="sec" aria-labelledby="sec-03">
+      <div class="sec-head">
+        <h2 class="sec-title" id="sec-03"><span class="sec-no">03</span>자금 로드맵 한눈에</h2>
+        <p class="sec-sub">초기 필요 현금과 분담금 감을 2~3줄로 정리했습니다.</p>
+      </div>
+
+      <div class="card glance">
+        <div class="g-row">
+          <p class="g-k">13~17평 소형<br>6억대</p>
+          <p class="g-v">생애최초 LTV 70% 기준 <b>초기 필요 현금 약 2억 원</b> · 이주 시점(약 6~8년 뒤) 추가 <b>약 1억 원</b></p>
+        </div>
+        <div class="g-row">
+          <p class="g-k">24평 중형<br>7~8억대</p>
+          <p class="g-v">일반 40% → 7억 <b>약 4억 4,000만</b> · 8억 <b>약 5억 900만</b><br>생애최초 70% → 7억 <b>약 2억 3,000만</b> · 8억 <b>약 2억 6,900만</b></p>
+        </div>
+        <div class="g-row">
+          <p class="g-k">비례율 예시</p>
+          <p class="g-v">기존 감정가 4억 · 신축 59㎡ 8억 4,000만 가정 → 비례율 100% <b>분담금 4억 4,000만</b> / 110% <b>4억</b> (비례율이 높을수록 분담금 ↓)</p>
+        </div>
+      </div>
+      <p class="block-foot">※ 위 수치는 공개 시점 추정치이며, 실제 대출 한도·금리는 소득·DSR·은행 심사에 따라 달라집니다.</p>
+    </section>
+
+    <!-- ═══════════ 04 핵심 유의사항 ═══════════ -->
+    <section class="sec" aria-labelledby="sec-04">
+      <div class="sec-head">
+        <h2 class="sec-title" id="sec-04"><span class="sec-no">04</span>핵심 유의사항</h2>
+        <p class="sec-sub">계약 전에 직접 챙겨 두실 실생활 체크포인트입니다.</p>
+      </div>
+      <div class="card check-card">
+        <ul class="check-list">
+          <li class="check-item">
+            <div class="chk-top"><h3 class="chk-title">가전·이사 진입</h3><span class="chk-tag">공통</span></div>
+            <p class="chk-text">사다리차 진입 가능 여부, 세탁실 개별 확장 여부, 냉장고·워시타워·건조기 배치 및 인덕션/가스 확인</p>
+          </li>
+          <li class="check-item">
+            <div class="chk-top"><h3 class="chk-title">수리·잔존물·하자</h3><span class="chk-tag">공통</span></div>
+            <p class="chk-text">도배·장판·부분수리 범위, 붙박이장·인덕션·에어컨 잔존/철거 여부, 누수·결로·발코니 확장 확인</p>
+          </li>
+          <li class="check-item">
+            <div class="chk-top"><h3 class="chk-title">관리비·잔금</h3><span class="chk-tag">공통</span></div>
+            <p class="chk-text">지역난방(난방·급탕비 관리비 합산)·장기수선충당금, 현 거주자 퇴거일·잔금일 맞춤, 잔금 전 짐 반입 금지</p>
+          </li>
+          <li class="check-item">
+            <div class="chk-top"><h3 class="chk-title">실거주·자금 계획</h3><span class="chk-tag">매매</span></div>
+            <p class="chk-text">토허가 실거주 기간 및 기존 주택 처분 일정, 대출 한도·사전 공사 여부 확인</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ═══════════ 05 호랑이부동산 채널 · 오시는 길 ═══════════ -->
+    <section class="sec" aria-labelledby="sec-05">
+      <div class="sec-head">
+        <h2 class="sec-title" id="sec-05"><span class="sec-no">05</span>호랑이부동산 채널 · 오시는 길</h2>
+        <p class="sec-sub">재건축·매물 소식은 블로그와 유튜브에 거의 매일 올리고 있습니다. 궁금하실 때 편하게 들어오세요.</p>
+      </div>
+      <div class="card links-card">
+        <a class="link-row" href="https://blog.naver.com/flyby1259">
+          <span class="l-body">
+            <span class="l-name">상계주공호랑이부동산 네이버 블로그</span>
+            <span class="l-sub">blog.naver.com/flyby1259</span>
+          </span>
+          <svg class="glyph chev-r" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+        </a>
+        <a class="link-row" href="https://www.youtube.com/channel/UCaVXvhpu1oTXrcRx9tTZplg">
+          <span class="l-body">
+            <span class="l-name">유튜브 채널 · 호랑이부동산 _ 상계주공 내집마련 로드맵</span>
+            <span class="l-sub">재건축·매물 소식 쇼츠</span>
+          </span>
+          <svg class="glyph chev-r" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+        </a>
+        <a class="link-row" href="https://naver.me/F4NRGq5O">
+          <span class="l-body">
+            <span class="l-name">네이버 플레이스 (오시는 길)</span>
+            <span class="l-sub">상계주공호랑이공인중개사사무소</span>
+          </span>
+          <svg class="glyph chev-r" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ═══════════ 마무리 인사 · 전화 ═══════════ -->
+    <section class="card cta" aria-labelledby="cta-title">
+      <h2 class="cta-title" id="cta-title">오늘 함께 봐 주셔서 감사합니다.</h2>
+      <p class="cta-text">궁금하신 점은 편하게 연락 주세요.</p>
+      <div class="calls">
+        <a class="call primary" href="tel:01076548899">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
+          <span class="c-txt"><span class="c-lbl">송이소장 전화</span><span class="c-num">010-7654-8899</span></span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <p class="foot-office">상계주공 호랑이 공인중개사사무소</p>
+    <p class="foot-addr"><svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg><span>서울 노원구 동일로 1356 상계주공4단지아파트 상가동 111호</span></p>
+    <p class="foot-note">이 브리핑은 2026.12.19(토) 임장 기준이며, 매물 시세·입주 조건·비례율·추정분담금은 공개 시점 추정치로 변동될 수 있습니다.</p>
+    <p class="foot-note">열람 기간: 2026.12.26(토) 23:59까지</p>
+  </footer>
+
+</div>
+
+<!-- ═══════════ 열람 기간 종료 화면 (기본 표시 · 만료 시 이 화면만 남김) ═══════════ -->
+<div class="shell" id="expired">
+
+  <header class="card hero">
+    <p class="brand">상계주공 호랑이 공인중개사사무소</p>
+    <h1>열람 기간이 종료되었습니다</h1>
+    <p class="lead">이 브리핑의 열람 기간(2026.12.26(토) 23:59)이 지나 내용이 닫혔습니다. 궁금하신 점은 편하게 연락 주세요.</p>
+    <div class="calls">
+      <a class="call primary" href="tel:01076548899">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
+        <span class="c-txt"><span class="c-lbl">송이소장 전화</span><span class="c-num">010-7654-8899</span></span>
+      </a>
+    </div>
+  </header>
+
+  <section class="sec" aria-labelledby="exp-ch">
+    <div class="sec-head">
+      <h2 class="sec-title" id="exp-ch"><span class="sec-no">🐯</span>호랑이부동산 채널</h2>
+      <p class="sec-sub">새 매물과 재건축 소식은 아래에서 보실 수 있습니다.</p>
+    </div>
+    <div class="card links-card">
+      <a class="link-row" href="https://blog.naver.com/flyby1259">
+        <span class="l-body">
+          <span class="l-name">상계주공호랑이부동산 네이버 블로그</span>
+          <span class="l-sub">blog.naver.com/flyby1259</span>
+        </span>
+        <svg class="glyph chev-r" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+      </a>
+      <a class="link-row" href="https://www.youtube.com/channel/UCaVXvhpu1oTXrcRx9tTZplg">
+        <span class="l-body">
+          <span class="l-name">유튜브 채널 · 호랑이부동산 _ 상계주공 내집마련 로드맵</span>
+          <span class="l-sub">재건축·매물 소식 쇼츠</span>
+        </span>
+        <svg class="glyph chev-r" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+      </a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p class="foot-office">상계주공 호랑이 공인중개사사무소</p>
+    <p class="foot-addr"><svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg><span>서울 노원구 동일로 1356 상계주공4단지아파트 상가동 111호</span></p>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var EXPIRES_AT = Date.parse('2026-12-26T23:59:59+09:00');
+  var live = document.getElementById('live');
+  var expired = document.getElementById('expired');
+  var timer = null;
+
+  function applyBriefingExpiry(now) {
+    now = (typeof now === 'number') ? now : Date.now();
+    if (now <= EXPIRES_AT) {
+      expired.hidden = true;
+      live.hidden = false;
+      if (timer) clearTimeout(timer);
+      var wait = EXPIRES_AT - now + 300;
+      timer = setTimeout(function () { applyBriefingExpiry(Date.now()); }, Math.max(0, Math.min(wait, 2147483647)));
+    } else {
+      if (timer) clearTimeout(timer);
+      if (live && live.parentNode) live.parentNode.removeChild(live);
+      expired.hidden = false;
+    }
+    return now <= EXPIRES_AT;
+  }
+
+  window.applyBriefingExpiry = applyBriefingExpiry;
+  applyBriefingExpiry(Date.now());
+})();
+</script>
+</body>
+</html>

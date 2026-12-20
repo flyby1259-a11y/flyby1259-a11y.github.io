@@ -139,18 +139,19 @@
   .listings { list-style: none; margin: 0; padding: 0; }
   .item { padding: 17px 0; border-top: 1px solid #F3EADF; }
   .item:first-child { border-top: 0; }
-  .i-head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 7px; row-gap: 2px; }
+  .i-head { display: flex; align-items: center; gap: 8px; }
   .i-no {
     flex: none; width: 24px; height: 24px; border-radius: 50%;
     display: inline-flex; align-items: center; justify-content: center;
     background: var(--orange-soft); color: var(--orange-deep); font-size: 13.5px; line-height: 1;
   }
   .i-name { margin: 0; font-size: 15.5px; font-weight: 800; line-height: 1.45; letter-spacing: -0.01em; }
+  .i-meta-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin-top: 6px; }
+  .i-meta { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--quiet); }
   .i-price { margin: 0 0 0 auto; font-size: 16.5px; font-weight: 900; line-height: 1.45; letter-spacing: -0.02em; color: var(--orange-deep); white-space: nowrap; }
   .i-price .u { margin-left: 2px; font-size: .68em; font-weight: 800; }
-  .i-meta { margin: 6px 0 0; padding-left: 32px; font-size: 13.5px; line-height: 1.55; color: var(--quiet); }
   .i-note {
-    display: inline-block; margin: 8px 0 0 32px; padding: 3px 11px;
+    display: inline-block; margin: 8px 0 0; padding: 3px 11px;
     border-radius: 999px; background: var(--mint-soft); color: var(--mint-deep);
     font-size: 12.5px; font-weight: 800; line-height: 1.5;
   }
@@ -337,7 +338,7 @@
   .bank-intro b { font-weight: 900; }
   .bank-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
   .bank-list a {
-    display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 12px 13px;
+    display: flex; align-items: center; gap: 9px; min-height: 64px; padding: 12px 12px;
     border-radius: 16px; background: var(--fill); text-decoration: none; color: var(--text);
     transition: transform .12s ease-out;
   }
@@ -352,7 +353,7 @@
   .bank-list li:nth-child(even) .b-ico { background: #FFFFFF; color: var(--mint-deep); }
   .b-name { min-width: 0; font-size: 14px; font-weight: 800; line-height: 1.4; }
   .b-name b { font-weight: 900; }
-  .b-tel { flex: none; margin-left: auto; font-size: 14.5px; font-weight: 900; color: var(--orange-deep); white-space: nowrap; letter-spacing: -0.01em; }
+  .b-tel { flex: none; margin-left: auto; font-size: 14px; font-weight: 900; color: var(--orange-deep); white-space: nowrap; letter-spacing: -0.01em; }
   .bank-list li:nth-child(even) .b-tel { color: var(--mint-deep); }
   /* 계산기 링크 버튼 */
   .acc-link {
@@ -419,7 +420,6 @@
   .foot-note { margin: 12px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--quiet); }
 
   @media (max-width: 350px) {
-    .i-meta, .i-note { margin-left: 0; padding-left: 0; }
     .call-big { gap: 5px; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -464,45 +464,55 @@
             <div class="i-head">
               <span class="i-no" aria-hidden="true">1</span>
               <h3 class="i-name">상계주공 4단지 403동 6층</h3>
+            </div>
+            <div class="i-meta-row">
+              <p class="i-meta">13평 · 예전 올수리</p>
               <p class="i-price" aria-label="매매가 4억 4,000만 원">4억 4,000만<span class="u">원</span></p>
             </div>
-            <p class="i-meta">13평 · 예전 올수리</p>
             <p class="i-note">가장 부담 적은 예산</p>
           </li>
           <li class="item">
             <div class="i-head">
               <span class="i-no" aria-hidden="true">2</span>
               <h3 class="i-name">상계주공 4단지 402동 9층</h3>
+            </div>
+            <div class="i-meta-row">
+              <p class="i-meta">상가동 탑층 · 신규 올수리</p>
               <p class="i-price" aria-label="매매가 5억 6,000만 원">5억 6,000만<span class="u">원</span></p>
             </div>
-            <p class="i-meta">상가동 탑층 · 신규 올수리</p>
             <p class="i-note">바로 입주 · 신축급 컨디션</p>
           </li>
           <li class="item">
             <div class="i-head">
               <span class="i-no" aria-hidden="true">3</span>
               <h3 class="i-name">상계주공 2단지 202동 9층</h3>
+            </div>
+            <div class="i-meta-row">
+              <p class="i-meta">상가동 탑층 · 원조(기본)</p>
               <p class="i-price" aria-label="매매가 5억 3,000만 원">5억 3,000만<span class="u">원</span></p>
             </div>
-            <p class="i-meta">상가동 탑층 · 원조(기본)</p>
             <p class="i-note">수리 감안해도 가격 메리트</p>
           </li>
           <li class="item">
             <div class="i-head">
               <span class="i-no" aria-hidden="true">4</span>
               <h3 class="i-name">상계주공 1단지 103동 7층</h3>
+            </div>
+            <div class="i-meta-row">
+              <p class="i-meta">17평 · 기본 깔끔</p>
               <p class="i-price" aria-label="매매가 6억 원">6억<span class="u">원</span></p>
             </div>
-            <p class="i-meta">17평 · 기본 깔끔</p>
             <p class="i-note">평형 넓고 최근 추진위 승인 단지</p>
           </li>
           <li class="item">
             <div class="i-head">
               <span class="i-no" aria-hidden="true">5</span>
               <h3 class="i-name">상계주공 6단지 606동 3층</h3>
+            </div>
+            <div class="i-meta-row">
+              <p class="i-meta">13평 · 최신 수리</p>
               <p class="i-price" aria-label="매매가 5억 4,000만 원">5억 4,000만<span class="u">원</span></p>
             </div>
-            <p class="i-meta">13평 · 최신 수리</p>
             <p class="i-note">노원역 역세권 · 정비계획 공람 단지</p>
           </li>
         </ol>

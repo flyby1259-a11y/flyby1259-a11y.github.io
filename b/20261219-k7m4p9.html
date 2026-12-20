@@ -42,8 +42,8 @@
     background: var(--ground);
     color: var(--text);
     font-family: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-    font-size: 15px;
-    line-height: 1.58;
+    font-size: 15.5px;
+    line-height: 1.68;
     letter-spacing: -0.01em;
     font-variant-numeric: tabular-nums;
     word-break: keep-all;
@@ -59,7 +59,7 @@
   .shell {
     max-width: 680px;
     margin: 0 auto;
-    padding: 16px 16px calc(44px + env(safe-area-inset-bottom));
+    padding: 18px 16px calc(56px + env(safe-area-inset-bottom));
   }
   @media (min-width: 760px) {
     .shell { padding-top: 34px; }
@@ -73,7 +73,7 @@
   }
 
   /* ───── 상단 헤더 ───── */
-  .hero { position: relative; overflow: hidden; padding: 28px 18px 20px; }
+  .hero { position: relative; overflow: hidden; padding: 32px 20px 24px; }
   .hero::before {
     content: "";
     position: absolute; top: 0; left: 0; right: 0; height: 5px;
@@ -81,13 +81,13 @@
   }
   .brand {
     display: inline-flex; align-items: center; gap: 5px;
-    margin: 0; padding: 4px 11px;
+    margin: 0; padding: 5px 12px;
     border-radius: 999px;
     background: var(--orange-soft); color: var(--orange-deep);
-    font-size: 12px; font-weight: 800; line-height: 1.45; letter-spacing: 0;
+    font-size: 12.5px; font-weight: 800; line-height: 1.45; letter-spacing: 0;
   }
   h1 {
-    margin: 12px 0 0;
+    margin: 14px 0 0;
     font-size: clamp(32px, 10.4vw, 44px);
     line-height: 1.18;
     letter-spacing: -0.01em;
@@ -101,13 +101,13 @@
     letter-spacing: -0.02em;
     white-space: nowrap;
   }
-  .hero-sub { margin: 8px 0 0; font-size: 15px; font-weight: 700; line-height: 1.5; color: #42382F; }
+  .hero-sub { margin: 10px 0 0; font-size: 15.5px; font-weight: 700; line-height: 1.6; color: #42382F; }
   .meta { margin: 10px 0 0; font-size: 13px; font-weight: 700; line-height: 1.45; color: var(--quiet); }
-  .lead { margin: 8px 0 0; font-size: 15px; line-height: 1.62; color: #42382F; }
+  .lead { margin: 10px 0 0; font-size: 15.5px; line-height: 1.68; color: #42382F; }
 
   .call-big {
     display: flex; align-items: center; justify-content: center; gap: 8px;
-    width: 100%; min-height: 66px; margin-top: 16px; padding: 12px 12px;
+    width: 100%; min-height: 70px; margin-top: 18px; padding: 12px 12px;
     border-radius: 18px;
     background: linear-gradient(135deg, #ED7526 0%, #DC5F11 100%);
     color: #FFFFFF; text-decoration: none;
@@ -120,96 +120,105 @@
   .call-big .glyph { width: 22px; height: 22px; }
 
   /* ───── 섹션 공통 ───── */
-  .sec { margin-top: 30px; }
-  .sec-head { margin: 0 4px 10px; }
+  .sec { margin-top: 38px; }
+  .sec-head { margin: 0 4px 14px; }
   .sec-title {
-    display: flex; align-items: baseline; gap: 8px;
-    margin: 0; font-size: 21px; line-height: 1.3; letter-spacing: -0.01em;
+    display: flex; align-items: baseline; gap: 9px;
+    margin: 0; font-size: 22px; line-height: 1.3; letter-spacing: -0.01em;
     text-wrap: balance;
   }
   .sec-no {
     flex: none; font-family: Jua, Pretendard, sans-serif; font-weight: 400;
     font-size: 15px; line-height: 1; color: var(--orange); letter-spacing: .02em;
   }
-  .sec-sub { margin: 5px 0 0; font-size: 13px; line-height: 1.55; color: var(--quiet); }
+  .sec-sub { margin: 7px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--quiet); }
   .block-foot { margin: 8px 4px 0; font-size: 12px; line-height: 1.55; color: var(--quiet); }
 
   /* ───── 01 오늘 보신 매물 ───── */
-  .list-card { padding: 4px 16px 10px; }
+  .list-card { padding: 6px 18px 14px; }
   .listings { list-style: none; margin: 0; padding: 0; }
-  .item { padding: 13px 0; border-top: 1px solid #F3EADF; }
+  .item { padding: 17px 0; border-top: 1px solid #F3EADF; }
   .item:first-child { border-top: 0; }
   .i-head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 7px; row-gap: 2px; }
   .i-no {
-    flex: none; width: 22px; height: 22px; border-radius: 50%;
+    flex: none; width: 24px; height: 24px; border-radius: 50%;
     display: inline-flex; align-items: center; justify-content: center;
-    background: var(--orange-soft); color: var(--orange-deep); font-size: 13px; line-height: 1;
+    background: var(--orange-soft); color: var(--orange-deep); font-size: 13.5px; line-height: 1;
   }
-  .i-name { margin: 0; font-size: 15px; font-weight: 800; line-height: 1.4; letter-spacing: -0.01em; }
-  .i-price { margin: 0 0 0 auto; font-size: 16px; font-weight: 900; line-height: 1.4; letter-spacing: -0.02em; color: var(--orange-deep); white-space: nowrap; }
+  .i-name { margin: 0; font-size: 15.5px; font-weight: 800; line-height: 1.45; letter-spacing: -0.01em; }
+  .i-price { margin: 0 0 0 auto; font-size: 16.5px; font-weight: 900; line-height: 1.45; letter-spacing: -0.02em; color: var(--orange-deep); white-space: nowrap; }
   .i-price .u { margin-left: 2px; font-size: .68em; font-weight: 800; }
-  .i-meta { margin: 4px 0 0; padding-left: 29px; font-size: 13px; line-height: 1.5; color: var(--quiet); }
+  .i-meta { margin: 6px 0 0; padding-left: 32px; font-size: 13.5px; line-height: 1.55; color: var(--quiet); }
   .i-note {
-    display: inline-block; margin: 5px 0 0 29px; padding: 2px 9px;
+    display: inline-block; margin: 8px 0 0 32px; padding: 3px 11px;
     border-radius: 999px; background: var(--mint-soft); color: var(--mint-deep);
-    font-size: 12px; font-weight: 800; line-height: 1.5;
+    font-size: 12.5px; font-weight: 800; line-height: 1.5;
   }
 
   /* ───── 02 싱싱매물 ───── */
-  .fresh-card { padding: 4px 16px 12px; }
-  .fresh-group { padding: 8px 0 4px; border-top: 1px solid #F3EADF; }
+  .fresh-card { padding: 6px 18px 16px; }
+  .fresh-group { padding: 14px 0 8px; border-top: 1px solid #F3EADF; }
   .fresh-group:first-child { border-top: 0; }
   .fg-title {
-    display: flex; align-items: center; gap: 7px;
-    margin: 2px 0 2px; padding: 0;
-    color: var(--text); font-size: 14px; font-weight: 900; line-height: 1.45;
+    display: flex; align-items: center; gap: 8px;
+    margin: 6px 0 6px; padding: 0;
+    color: var(--text); font-size: 15px; font-weight: 900; line-height: 1.45;
   }
-  .fg-title::before { content: ""; width: 3px; height: 13px; border-radius: 2px; background: var(--orange); }
-  .f-item { padding: 8px 0 7px; }
+  .fg-title::before { content: ""; width: 3px; height: 15px; border-radius: 2px; background: var(--orange); }
+  .f-item { padding: 13px 0 12px; }
   .f-item + .f-item { border-top: 1px solid #F3EADF; }
-  .f-head { display: flex; flex-wrap: wrap; align-items: center; column-gap: 6px; row-gap: 2px; }
-  .f-type { font-size: 14px; font-weight: 800; line-height: 1.4; }
-  .f-floor {
-    padding: 1px 8px; border-radius: 999px;
-    background: var(--mint-soft); color: var(--mint-deep);
+  .f-head { display: flex; flex-wrap: wrap; align-items: center; column-gap: 7px; row-gap: 4px; }
+  .f-type { font-size: 15px; font-weight: 800; line-height: 1.4; }
+  .f-sub {
+    padding: 1px 8px; border-radius: 999px; background: var(--fill); color: var(--quiet);
     font-size: 11.5px; font-weight: 800; line-height: 1.5; white-space: nowrap;
   }
-  .f-price { margin-left: auto; font-size: 15px; font-weight: 900; line-height: 1.4; letter-spacing: -0.02em; white-space: nowrap; }
-  .f-feat { margin: 2px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--quiet); }
+  .f-floor {
+    padding: 2px 9px; border-radius: 999px;
+    background: var(--mint-soft); color: var(--mint-deep);
+    font-size: 12px; font-weight: 800; line-height: 1.5; white-space: nowrap;
+  }
+  .f-price { margin-left: auto; font-size: 16px; font-weight: 900; line-height: 1.4; letter-spacing: -0.02em; white-space: nowrap; }
+  .f-feat { margin: 6px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--quiet); }
 
   /* ───── 03 재건축 한눈에 ───── */
-  .flow-card { padding: 8px 16px 12px; }
+  .flow-card { padding: 8px 18px 14px; }
   .flow { list-style: none; margin: 0; padding: 0; }
-  .flow li { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-top: 1px solid #F3EADF; }
+  .flow li { display: flex; align-items: flex-start; gap: 11px; padding: 14px 0; border-top: 1px solid #F3EADF; }
   .flow li:first-child { border-top: 0; }
   .fl-ico {
-    flex: none; width: 7px; height: 7px; margin-top: 8px; border-radius: 50%;
+    flex: none; width: 8px; height: 8px; margin-top: 9px; border-radius: 50%;
     background: var(--orange);
   }
   .flow li:nth-child(even) .fl-ico { background: var(--mint); }
-  .flow b { font-size: 14.5px; font-weight: 900; color: var(--text); }
-  .fl-line { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 13.5px; font-weight: 600; line-height: 1.55; color: #42382F; }
+  .flow b { font-size: 15.5px; font-weight: 900; color: var(--text); }
+  .fl-line { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 14px; font-weight: 600; line-height: 1.68; color: #42382F; }
+  .fl-date {
+    display: inline-block; margin: 0 2px 0 0; padding: 1px 7px;
+    border-radius: 999px; background: var(--fill); color: var(--quiet);
+    font-size: 11.5px; font-weight: 800; line-height: 1.5; white-space: nowrap;
+  }
   .fl-tag {
-    display: inline-block; margin-left: 4px; padding: 1px 8px;
+    display: inline-block; margin-left: 2px; padding: 2px 9px;
     border-radius: 999px; background: var(--orange-soft); color: var(--orange-deep);
-    font-size: 11px; font-weight: 800; white-space: nowrap;
+    font-size: 11.5px; font-weight: 800; line-height: 1.5; white-space: nowrap;
   }
   .fl-tag.mint { background: var(--mint-soft); color: var(--mint-deep); margin-left: 0; }
 
   /* ───── 아코디언 ───── */
-  .stack { display: grid; gap: 10px; }
+  .stack { display: grid; gap: 12px; }
   .acc {
-    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 20px;
     box-shadow: 0 1px 2px rgba(60, 40, 20, .04), 0 6px 18px rgba(160, 110, 60, .05); overflow: hidden;
   }
   summary.acc-btn {
-    list-style: none; display: flex; align-items: center; gap: 10px;
-    min-height: 60px; padding: 11px 14px; cursor: pointer;
-    font-size: 14.5px; font-weight: 800; line-height: 1.38; user-select: none;
+    list-style: none; display: flex; align-items: center; gap: 12px;
+    min-height: 66px; padding: 14px 16px; cursor: pointer;
+    font-size: 15.5px; font-weight: 800; line-height: 1.4; user-select: none;
   }
   summary.acc-btn::-webkit-details-marker { display: none; }
   .acc-ico {
-    flex: none; width: 30px; height: 30px; border-radius: 10px;
+    flex: none; width: 32px; height: 32px; border-radius: 11px;
     display: inline-flex; align-items: center; justify-content: center;
     background: var(--mint-soft);
   }
@@ -219,16 +228,16 @@
   .acc-label { flex: 1 1 auto; min-width: 0; }
   .acc-label small { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 600; color: var(--quiet); }
   .acc-arrow {
-    flex: none; width: 26px; height: 26px; border-radius: 50%;
+    flex: none; width: 28px; height: 28px; border-radius: 50%;
     display: inline-flex; align-items: center; justify-content: center;
     border: 1px solid var(--line); background: var(--card); color: var(--quiet);
     font-size: 16px; font-weight: 700; line-height: 1;
     transition: transform .18s ease;
   }
   details[open] .acc-arrow { transform: rotate(45deg); }
-  .acc-body { padding: 4px 14px 16px; border-top: 1px solid var(--line); }
-  .sub-h { display: flex; align-items: center; gap: 6px; margin: 16px 0 6px; font-size: 16px; line-height: 1.35; }
-  .sub-h:first-child { margin-top: 10px; }
+  .acc-body { padding: 8px 18px 22px; border-top: 1px solid var(--line); }
+  .sub-h { display: flex; align-items: center; gap: 6px; margin: 20px 0 8px; font-size: 17px; line-height: 1.35; }
+  .sub-h:first-child { margin-top: 14px; }
 
   /* 아코디언 속 상세 목록 */
   .rv-item { padding: 10px 0; border-top: 1px solid #F3EADF; }
@@ -257,78 +266,99 @@
   }
   .chip:active { transform: scale(.97); }
 
-  /* 표 */
-  .tbl-wrap { overflow-x: auto; margin-top: 4px; }
-  .tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-  .tbl th {
-    padding: 6px 4px; text-align: left; white-space: nowrap;
-    font-size: 11px; font-weight: 800; color: var(--quiet);
-    border-bottom: 1.5px solid var(--line);
+  /* 비례율 · 추정분담금 (v4.2: 표 대신 2열 행 구성) */
+  .rate-list, .dmg-list { margin-top: 2px; }
+  .rate-row { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid #F3EADF; }
+  .rate-row:first-child { border-top: 0; padding-top: 4px; }
+  .rate-info { flex: 1 1 auto; min-width: 0; }
+  .rate-name { display: block; font-size: 15px; font-weight: 900; line-height: 1.45; }
+  .rate-stage { display: block; margin-top: 3px; font-size: 13px; font-weight: 600; line-height: 1.55; color: var(--quiet); }
+  .rate-val {
+    flex: none; padding: 5px 12px; border-radius: 999px;
+    background: var(--orange-soft); color: var(--orange-deep);
+    font-family: Jua, Pretendard, sans-serif; font-size: 17px; line-height: 1.35; white-space: nowrap;
   }
-  .tbl td { padding: 8px 4px; border-bottom: 1px solid #F3EADF; vertical-align: top; line-height: 1.45; }
-  .tbl .r { text-align: right; }
-  .tbl .nowrap { white-space: nowrap; }
-  .tbl .main { font-size: 13px; font-weight: 900; white-space: nowrap; }
-  .tbl .tiny { display: block; margin-top: 1px; font-size: 10.5px; font-weight: 600; color: var(--faint); line-height: 1.4; }
-  .tbl .chg { display: inline-block; margin-left: 3px; font-size: 10px; font-weight: 800; color: var(--orange-deep); }
-  .tbl-dmg { font-size: 11.5px; }
-  .tbl-dmg td, .tbl-dmg th { padding-left: 3px; padding-right: 3px; }
-  .tbl-dmg .main { font-size: 12px; }
-  .kb-block { margin-top: 14px; }
-  .kb-block:first-of-type { margin-top: 8px; }
-  .kb-title { display: flex; align-items: center; gap: 6px; margin: 0 0 2px; font-size: 14px; font-weight: 900; }
-  .kb-title .n { padding: 1px 8px; border-radius: 999px; background: var(--mint-soft); color: var(--mint-deep); font-size: 11px; font-weight: 800; }
-  .kb-filter { display: flex; flex-wrap: wrap; gap: 5px; margin: 10px 0 4px; }
+  .dmg-row { padding: 14px 0; border-top: 1px solid #F3EADF; }
+  .dmg-row:first-child { border-top: 0; padding-top: 4px; }
+  .dmg-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+  .dmg-head b { font-size: 15px; font-weight: 900; line-height: 1.45; }
+  .dmg-head span { font-size: 12.5px; font-weight: 700; line-height: 1.5; color: var(--quiet); }
+  .dmg-line { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 6px 0; }
+  .dmg-k { font-size: 13.5px; font-weight: 700; line-height: 1.5; color: var(--quiet); }
+  .dmg-v { font-size: 14.5px; font-weight: 900; line-height: 1.5; text-align: right; white-space: nowrap; }
+  .dmg-v.none { color: var(--faint); font-weight: 700; }
+  .kb-block { margin-top: 18px; }
+  .kb-block:first-of-type { margin-top: 10px; }
+  .kb-title { display: flex; align-items: center; gap: 7px; margin: 0 0 4px; font-size: 15px; font-weight: 900; line-height: 1.45; }
+  .kb-title .n { padding: 2px 9px; border-radius: 999px; background: var(--mint-soft); color: var(--mint-deep); font-size: 11.5px; font-weight: 800; line-height: 1.5; }
+  .kb-filter { display: flex; flex-wrap: wrap; gap: 5px; margin: 12px 0 6px; }
   .kb-btn {
-    min-height: 36px; padding: 5px 7px; border-radius: 999px; cursor: pointer;
+    min-height: 38px; padding: 6px 8px; border-radius: 999px; cursor: pointer;
     border: 1px solid var(--line); background: var(--card); color: var(--text);
-    font: inherit; font-size: 11.5px; font-weight: 800; line-height: 1.3; letter-spacing: -0.02em;
+    font: inherit; font-size: 12px; font-weight: 800; line-height: 1.3; letter-spacing: -0.02em;
     -webkit-tap-highlight-color: transparent;
   }
   .kb-btn[aria-pressed="true"] { background: var(--orange); border-color: var(--orange); color: #FFFFFF; }
   .kb-btn:active { transform: scale(.96); }
+  .kb-row { padding: 14px 0; border-top: 1px solid #F3EADF; }
+  .kb-row:first-child { border-top: 0; padding-top: 4px; }
+  .kb-head { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 7px; }
+  .kb-typ { font-size: 15px; font-weight: 900; line-height: 1.4; }
+  .kb-typ em { font-style: normal; font-size: 12.5px; font-weight: 700; color: var(--quiet); }
+  .kb-chg { padding: 2px 8px; border-radius: 999px; background: var(--orange-soft); color: var(--orange-deep); font-size: 11.5px; font-weight: 800; line-height: 1.45; white-space: nowrap; }
+  .kb-ratio { margin-left: auto; padding: 2px 9px; border-radius: 999px; background: var(--fill); color: var(--quiet); font-size: 11.5px; font-weight: 800; line-height: 1.45; white-space: nowrap; }
+  .kb-vals { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .kb-val { padding: 10px 12px; border-radius: 12px; background: #FBF7F1; }
+  .kb-k { display: block; font-size: 11.5px; font-weight: 700; line-height: 1.45; color: var(--quiet); }
+  .kb-v { display: block; margin-top: 2px; font-size: 16px; font-weight: 900; line-height: 1.35; letter-spacing: -0.02em; white-space: nowrap; }
   .note-box {
-    margin: 12px 0 0; padding: 10px 12px; border-radius: 14px;
-    background: var(--fill); border: 1px solid var(--line); font-size: 12px; line-height: 1.55; color: var(--quiet);
+    margin: 16px 0 0; padding: 12px 14px; border-radius: 14px;
+    background: var(--fill); border: 1px solid var(--line); font-size: 12.5px; line-height: 1.6; color: var(--quiet);
   }
 
   /* 자금 로드맵 */
-  .g-row { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; row-gap: 2px; padding: 10px 0; border-top: 1px solid #F3EADF; }
-  .g-row:first-child { border-top: 0; }
-  .g-k { flex: none; width: 92px; margin: 0; font-size: 13px; font-weight: 800; line-height: 1.45; }
-  .g-v { flex: 1 1 170px; min-width: 0; margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
-  .g-v b { color: var(--text); font-weight: 800; }
+  .g-row { padding: 14px 0; border-top: 1px solid #F3EADF; }
+  .g-row:first-child { border-top: 0; padding-top: 4px; }
+  .g-k { display: block; width: auto; margin: 0 0 5px; font-size: 14.5px; font-weight: 900; line-height: 1.45; color: var(--orange-deep); }
+  .g-v { display: block; margin: 0; font-size: 14px; line-height: 1.68; color: #4A4038; }
+  .g-v b { color: var(--text); font-weight: 900; }
 
   /* 유의사항 */
   .check-list { list-style: none; margin: 0; padding: 0; }
-  .check-item { padding: 11px 0; border-top: 1px solid #F3EADF; }
+  .check-item { padding: 15px 0; border-top: 1px solid #F3EADF; }
   .check-item:first-child { border-top: 0; }
   .chk-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
-  .chk-title { margin: 0; font-size: 14px; font-weight: 800; line-height: 1.4; letter-spacing: -0.01em; }
-  .chk-tag { padding: 1px 8px; border-radius: 999px; background: var(--fill); font-size: 11px; font-weight: 700; line-height: 1.5; color: var(--quiet); }
-  .chk-text { margin: 3px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
+  .chk-title { margin: 0; font-size: 14.5px; font-weight: 800; line-height: 1.45; letter-spacing: -0.01em; }
+  .chk-tag { padding: 2px 9px; border-radius: 999px; background: var(--fill); font-size: 11.5px; font-weight: 700; line-height: 1.5; color: var(--quiet); }
+  .chk-text { margin: 5px 0 0; font-size: 13.5px; line-height: 1.65; color: var(--quiet); }
 
   /* 은행 */
-  .bank-intro { margin: 10px 0 0; padding: 9px 12px; border-radius: 14px; background: var(--mint-soft); color: var(--mint-deep); font-size: 12.5px; font-weight: 800; line-height: 1.5; }
-  .bank-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+  .bank-intro { margin: 12px 0 0; padding: 13px 15px; border-radius: 16px; background: var(--mint-soft); color: var(--mint-deep); font-size: 14px; font-weight: 700; line-height: 1.65; }
+  .bank-intro b { font-weight: 900; }
+  .bank-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
   .bank-list a {
-    display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 9px 12px;
-    border-radius: 14px; background: var(--fill); text-decoration: none; color: var(--text);
+    display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 12px 13px;
+    border-radius: 16px; background: var(--fill); text-decoration: none; color: var(--text);
     transition: transform .12s ease-out;
   }
   .bank-list a:active { transform: scale(.98); }
   .bank-list li:nth-child(even) a { background: var(--mint-soft); }
-  .bank-list li:nth-child(even) .b-ico { background: var(--mint); }
-  .b-ico { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
-  .b-name { font-size: 13.5px; font-weight: 800; line-height: 1.35; }
+  .b-ico {
+    flex: none; width: 32px; height: 32px; border-radius: 11px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--orange-soft); color: var(--orange-deep);
+  }
+  .b-ico .glyph { width: 16px; height: 16px; }
+  .bank-list li:nth-child(even) .b-ico { background: #FFFFFF; color: var(--mint-deep); }
+  .b-name { min-width: 0; font-size: 14px; font-weight: 800; line-height: 1.4; }
   .b-name b { font-weight: 900; }
-  .b-tel { margin-left: auto; font-size: 14.5px; font-weight: 900; color: var(--orange-deep); white-space: nowrap; }
+  .b-tel { flex: none; margin-left: auto; font-size: 14.5px; font-weight: 900; color: var(--orange-deep); white-space: nowrap; letter-spacing: -0.01em; }
   .bank-list li:nth-child(even) .b-tel { color: var(--mint-deep); }
   /* 계산기 링크 버튼 */
   .acc-link {
-    display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 11px 14px;
-    border-radius: 18px; border: 1px solid var(--yellow-line); background: #FFFBF1;
-    text-decoration: none; color: var(--text); font-size: 14.5px; font-weight: 800; line-height: 1.38;
+    display: flex; align-items: center; gap: 12px; min-height: 66px; padding: 14px 16px;
+    border-radius: 20px; border: 1px solid var(--yellow-line); background: #FFFBF1;
+    text-decoration: none; color: var(--text); font-size: 15.5px; font-weight: 800; line-height: 1.4;
     box-shadow: 0 1px 2px rgba(60, 40, 20, .04), 0 6px 18px rgba(160, 110, 60, .05);
   }
   .acc-link:active { transform: scale(.985); }
@@ -337,7 +367,7 @@
   .acc-link .acc-arrow { background: var(--card); }
 
   /* ───── 04 쇼츠 · 블로그 ───── */
-  .shorts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .shorts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .shorts.expanded { grid-template-columns: 1fr; }
   .shorts.expanded .short:not(.playing) { display: none; }
   .short { border-radius: 18px; overflow: hidden; background: var(--card); border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(60, 40, 20, .04), 0 6px 18px rgba(160, 110, 60, .05); }
@@ -351,16 +381,16 @@
     display: flex; align-items: center; justify-content: center;
     font-size: 17px; padding-left: 3px; box-shadow: 0 4px 12px rgba(0, 0, 0, .2);
   }
-  .short-title { display: block; padding: 8px 10px 10px; font-size: 12.5px; font-weight: 800; line-height: 1.42; }
+  .short-title { display: block; padding: 10px 12px 12px; font-size: 13px; font-weight: 800; line-height: 1.5; }
   .short iframe { display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; background: #000; }
   .short-close {
     display: block; width: 100%; padding: 10px; border: 0; border-top: 1px solid var(--line);
     background: var(--fill); color: var(--orange-deep); font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
   }
 
-  .links-card { margin-top: 10px; padding: 4px 16px; }
+  .links-card { margin-top: 12px; padding: 4px 18px; }
   .link-row {
-    display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 11px 0;
+    display: flex; align-items: center; gap: 11px; min-height: 64px; padding: 14px 0;
     text-decoration: none; color: var(--text);
   }
   .link-row + .link-row { border-top: 1px solid #F3EADF; }
@@ -372,25 +402,24 @@
   }
   .l-ico.blog { background: #E3F8D8; color: #1E8A3C; }
   .l-body { flex: 1 1 auto; min-width: 0; }
-  .l-name { display: block; font-size: 14px; font-weight: 800; line-height: 1.38; letter-spacing: -0.01em; }
-  .l-sub { display: block; margin-top: 2px; font-size: 12px; line-height: 1.45; color: var(--quiet); }
+  .l-name { display: block; font-size: 14.5px; font-weight: 800; line-height: 1.42; letter-spacing: -0.01em; }
+  .l-sub { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.5; color: var(--quiet); }
   .chev-r { width: 18px; height: 18px; color: var(--faint); }
 
   /* ───── 마무리 인사 · 전화 ───── */
-  .cta { margin-top: 30px; padding: 22px 18px 20px; }
-  .cta-title { margin: 0; font-size: 20px; line-height: 1.35; letter-spacing: -0.01em; text-wrap: balance; }
-  .cta-text { margin: 7px 0 0; font-size: 14.5px; line-height: 1.6; }
+  .cta { margin-top: 38px; padding: 26px 20px 24px; }
+  .cta-title { margin: 0; font-size: 21px; line-height: 1.4; letter-spacing: -0.01em; text-wrap: balance; }
+  .cta-text { margin: 8px 0 0; font-size: 15px; line-height: 1.65; }
 
   /* ───── 푸터 ───── */
-  .foot { margin-top: 26px; padding: 0 4px; }
-  .foot-office { margin: 0; font-size: 13.5px; font-weight: 800; line-height: 1.45; }
-  .foot-addr { display: flex; align-items: flex-start; gap: 5px; margin: 4px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--quiet); }
-  .foot-addr .glyph { width: 15px; height: 15px; margin-top: 2px; }
-  .foot-note { margin: 10px 0 0; font-size: 12px; line-height: 1.55; color: var(--quiet); }
+  .foot { margin-top: 32px; padding: 0 4px; }
+  .foot-office { margin: 0; font-size: 14px; font-weight: 800; line-height: 1.5; }
+  .foot-addr { display: flex; align-items: flex-start; gap: 5px; margin: 5px 0 0; font-size: 13px; line-height: 1.6; color: var(--quiet); }
+  .foot-addr .glyph { width: 15px; height: 15px; margin-top: 3px; }
+  .foot-note { margin: 12px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--quiet); }
 
   @media (max-width: 350px) {
     .i-meta, .i-note { margin-left: 0; padding-left: 0; }
-    .g-k { width: 80px; }
     .call-big { gap: 5px; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -528,7 +557,7 @@
             <p class="f-feat">탑층 · 부분수리 · 퇴거 협의</p>
           </div>
           <div class="f-item">
-            <div class="f-head"><span class="f-type">17C · 17평</span><span class="f-floor">13층</span><span class="f-price">6억 2,000만</span></div>
+            <div class="f-head"><span class="f-type">17평</span><span class="f-sub">17C형</span><span class="f-floor">13층</span><span class="f-price">6억 2,000만</span></div>
             <p class="f-feat">전체 특올수리 · 로얄층 · 밝은 집</p>
           </div>
         </div>
@@ -539,15 +568,15 @@
             <p class="f-feat">21년 풀인테리어 · 2월 28일 이후 입주</p>
           </div>
           <div class="f-item">
-            <div class="f-head"><span class="f-type">17A · 17평</span><span class="f-floor">5층</span><span class="f-price">6억 5,000만</span></div>
+            <div class="f-head"><span class="f-type">17평</span><span class="f-sub">17A형</span><span class="f-floor">5층</span><span class="f-price">6억 5,000만</span></div>
             <p class="f-feat">샷시 포함 특올수리 · 공실</p>
           </div>
           <div class="f-item">
-            <div class="f-head"><span class="f-type">17A · 17평</span><span class="f-floor">6층</span><span class="f-price">6억 7,000만</span></div>
+            <div class="f-head"><span class="f-type">17평</span><span class="f-sub">17A형</span><span class="f-floor">6층</span><span class="f-price">6억 7,000만</span></div>
             <p class="f-feat">올수리 · 공실 · 급매</p>
           </div>
           <div class="f-item">
-            <div class="f-head"><span class="f-type">17B · 17평</span><span class="f-floor">3층</span><span class="f-price">6억 4,000만</span></div>
+            <div class="f-head"><span class="f-type">17평</span><span class="f-sub">17B형</span><span class="f-floor">3층</span><span class="f-price">6억 4,000만</span></div>
             <p class="f-feat">올수리 · 빠른 입주</p>
           </div>
         </div>
@@ -564,7 +593,7 @@
         <ul class="flow">
           <li>
             <span class="fl-ico" aria-hidden="true"></span>
-            <p class="fl-line"><b>8단지</b> 준공 완료 (포레나노원) <span class="fl-tag mint">입주 완료</span></p>
+            <p class="fl-line"><b>8단지</b> 준공 완료 · 포레나노원 <span class="fl-tag mint">입주 완료</span></p>
           </li>
           <li>
             <span class="fl-ico" aria-hidden="true"></span>
@@ -576,15 +605,15 @@
           </li>
           <li>
             <span class="fl-ico" aria-hidden="true"></span>
-            <p class="fl-line"><b>1단지</b> 추진위 구성 승인 (12.11) · 최고 37층</p>
+            <p class="fl-line"><b>1단지</b> <span class="fl-date">12.11</span> 추진위 구성 승인 · 최고 37층</p>
           </li>
           <li>
             <span class="fl-ico" aria-hidden="true"></span>
-            <p class="fl-line"><b>7단지</b> 추진위 승인 · 신통기획 2차 자문 (12.16)</p>
+            <p class="fl-line"><b>7단지</b> <span class="fl-date">12.16</span> 추진위 승인 · 신통기획 2차 자문</p>
           </li>
           <li>
             <span class="fl-ico" aria-hidden="true"></span>
-            <p class="fl-line"><b>10·11단지</b> 신통기획 2차 자문 통과 (12.16)</p>
+            <p class="fl-line"><b>10·11단지</b> <span class="fl-date">12.16</span> 신통기획 2차 자문 통과</p>
           </li>
           <li>
             <span class="fl-ico" aria-hidden="true"></span>
@@ -605,31 +634,35 @@
             <span class="acc-arrow" aria-hidden="true">+</span>
           </summary>
           <div class="acc-body">
-            <h3 class="sub-h">단계 · 비례율</h3>
-              <div class="tbl-wrap">
-                <table class="tbl">
-                  <thead><tr><th>단지</th><th>단계</th><th class="r">비례율</th></tr></thead>
-                  <tbody>
-                    <tr><td><b>상계보람</b></td><td>정비구역 지정·추진위</td><td class="r main">110.28%</td></tr>
-                    <tr><td><b>중계주공 5단지</b></td><td>신통기획 착수</td><td class="r main">108.79%</td></tr>
-                    <tr><td><b>상계주공 6단지</b></td><td>정비계획 공람·추진위</td><td class="r main">105.00%</td></tr>
-                    <tr><td><b>하계 한신동성</b></td><td>정비계획 수립</td><td class="r main">104.22%</td></tr>
-                    <tr><td><b>상계주공 5단지</b></td><td>분양신청·시공사 선정</td><td class="r main">81.00%</td></tr>
-                  </tbody>
-                </table>
-              </div>
+            <h3 class="sub-h">비례율</h3>
+            <div class="rate-list">
+              <div class="rate-row"><div class="rate-info"><span class="rate-name">상계보람</span><span class="rate-stage">정비구역 지정·추진위</span></div><span class="rate-val">110.28%</span></div>
+              <div class="rate-row"><div class="rate-info"><span class="rate-name">중계주공 5단지</span><span class="rate-stage">신통기획 착수</span></div><span class="rate-val">108.79%</span></div>
+              <div class="rate-row"><div class="rate-info"><span class="rate-name">상계주공 6단지</span><span class="rate-stage">정비계획 공람·추진위</span></div><span class="rate-val">105.00%</span></div>
+              <div class="rate-row"><div class="rate-info"><span class="rate-name">하계 한신동성</span><span class="rate-stage">정비계획 수립</span></div><span class="rate-val">104.22%</span></div>
+              <div class="rate-row"><div class="rate-info"><span class="rate-name">상계주공 5단지</span><span class="rate-stage">분양신청·시공사 선정</span></div><span class="rate-val">81.00%</span></div>
+            </div>
             <h3 class="sub-h">추정분담금</h3>
-              <div class="tbl-wrap">
-                <table class="tbl tbl-dmg">
-                  <colgroup><col style="width:22%"><col style="width:26%"><col style="width:26%"><col style="width:26%"></colgroup>
-                  <thead><tr><th>단지 (기존)</th><th class="r">49㎡</th><th class="r">59㎡</th><th class="r">84㎡</th></tr></thead>
-                  <tbody>
-                    <tr><td><b>6단지</b><span class="tiny">13평</span></td><td class="r main">2억 9,200만</td><td class="r main">4억 4,800만</td><td class="r main">7억 6,500만</td></tr>
-                    <tr><td><b>5단지</b><span class="tiny">11평</span></td><td class="r main">-</td><td class="r main">3억 6,590만</td><td class="r main">6억 477만</td></tr>
-                    <tr><td><b>상계보람</b><span class="tiny">18평</span></td><td class="r main">-</td><td class="r main">4억 391만</td><td class="r main">6억 1,221만</td></tr>
-                  </tbody>
-                </table>
+            <div class="dmg-list">
+              <div class="dmg-row">
+                <div class="dmg-head"><b>6단지</b><span>13평 · 32㎡</span></div>
+                <div class="dmg-line"><span class="dmg-k">49㎡</span><span class="dmg-v">2억 9,200만</span></div>
+                <div class="dmg-line"><span class="dmg-k">59㎡</span><span class="dmg-v">4억 4,800만</span></div>
+                <div class="dmg-line"><span class="dmg-k">84㎡</span><span class="dmg-v">7억 6,500만</span></div>
               </div>
+              <div class="dmg-row">
+                <div class="dmg-head"><b>5단지</b><span>11평 · 31㎡</span></div>
+                <div class="dmg-line"><span class="dmg-k">49㎡</span><span class="dmg-v none">—</span></div>
+                <div class="dmg-line"><span class="dmg-k">59㎡</span><span class="dmg-v">3억 6,590만</span></div>
+                <div class="dmg-line"><span class="dmg-k">84㎡</span><span class="dmg-v">6억 477만</span></div>
+              </div>
+              <div class="dmg-row">
+                <div class="dmg-head"><b>상계보람</b><span>18평 · 44㎡</span></div>
+                <div class="dmg-line"><span class="dmg-k">49㎡</span><span class="dmg-v none">—</span></div>
+                <div class="dmg-line"><span class="dmg-k">59㎡</span><span class="dmg-v">4억 391만</span></div>
+                <div class="dmg-line"><span class="dmg-k">84㎡</span><span class="dmg-v">6억 1,221만</span></div>
+              </div>
+            </div>
           </div>
         </details>
 
@@ -641,7 +674,7 @@
           </summary>
           <div class="acc-body">
             <div class="g-row">
-              <p class="g-k">13~17평 소형<br>6억대</p>
+              <p class="g-k">13~17평 소형 · 6억대</p>
               <p class="g-v">생애최초 LTV 70% 기준 <b>초기 필요 현금 약 2억 원</b> · 이주 시점(약 6~8년 뒤) 추가 <b>약 1억 원</b></p>
             </div>
             <div class="g-row">
@@ -719,17 +752,17 @@
             <span class="acc-arrow" aria-hidden="true">+</span>
           </summary>
           <div class="acc-body">
-            <p class="bank-intro">호랑이 부동산 소개로 연락했다고 말씀해 주세요.</p>
+            <p class="bank-intro"><b>번호를 누르면 바로 연결됩니다.</b><br>'상계주공 호랑이부동산 소개로 연락드렸다'고 말씀하시면 상담이 빠릅니다.</p>
             <ul class="bank-list">
-              <li><a href="tel:01050956042"><span class="b-ico" aria-hidden="true"></span><span class="b-name">우리은행 <b>유재석</b></span><span class="b-tel">010-5095-6042</span></a></li>
-              <li><a href="tel:01087586271"><span class="b-ico" aria-hidden="true"></span><span class="b-name">국민은행 <b>박종현</b></span><span class="b-tel">010-8758-6271</span></a></li>
-              <li><a href="tel:01067920817"><span class="b-ico" aria-hidden="true"></span><span class="b-name">하나은행 <b>김정석</b></span><span class="b-tel">010-6792-0817</span></a></li>
-              <li><a href="tel:01028754266"><span class="b-ico" aria-hidden="true"></span><span class="b-name">기업은행 <b>김규진</b></span><span class="b-tel">010-2875-4266</span></a></li>
-              <li><a href="tel:01031211311"><span class="b-ico" aria-hidden="true"></span><span class="b-name">농협은행 <b>김문중</b></span><span class="b-tel">010-3121-1311</span></a></li>
-              <li><a href="tel:01062813929"><span class="b-ico" aria-hidden="true"></span><span class="b-name">단위농협 <b>유철수</b></span><span class="b-tel">010-6281-3929</span></a></li>
-              <li><a href="tel:01077336977"><span class="b-ico" aria-hidden="true"></span><span class="b-name">신협 <b>신우재</b></span><span class="b-tel">010-7733-6977</span></a></li>
-              <li><a href="tel:01088118109"><span class="b-ico" aria-hidden="true"></span><span class="b-name">삼성생명 <b>최수진</b></span><span class="b-tel">010-8811-8109</span></a></li>
-              <li><a href="tel:01062331481"><span class="b-ico" aria-hidden="true"></span><span class="b-name">SC제일은행 <b>송정훈</b></span><span class="b-tel">010-6233-1481</span></a></li>
+              <li><a href="tel:01050956042" aria-label="우리은행 유재석 010-5095-6042 바로 전화 연결"><span class="b-ico" aria-hidden="true"><svg class="glyph"><use href="#glyph-phone"></use></svg></span><span class="b-name">우리은행 <b>유재석</b></span><span class="b-tel">010-5095-6042</span></a></li>
+              <li><a href="tel:01087586271" aria-label="국민은행 박종현 010-8758-6271 바로 전화 연결"><span class="b-ico" aria-hidden="true"><svg class="glyph"><use href="#glyph-phone"></use></svg></span><span class="b-name">국민은행 <b>박종현</b></span><span class="b-tel">010-8758-6271</span></a></li>
+              <li><a href="tel:01067920817" aria-label="하나은행 김정석 010-6792-0817 바로 전화 연결"><span class="b-ico" aria-hidden="true"><svg class="glyph"><use href="#glyph-phone"></use></svg></span><span class="b-name">하나은행 <b>김정석</b></span><span class="b-tel">010-6792-0817</span></a></li>
+              <li><a href="tel:01028754266" aria-label="기업은행 김규진 010-2875-4266 바로 전화 연결"><span class="b-ico" aria-hidden="true"><svg class="glyph"><use href="#glyph-phone"></use></svg></span><span class="b-name">기업은행 <b>김규진</b></span><span class="b-tel">010-2875-4266</span></a></li>
+              <li><a href="tel:01031211311" aria-label="농협은행 김문중 010-3121-1311 바로 전화 연결"><span class="b-ico" aria-hidden="true"><svg class="glyph"><use href="#glyph-phone"></use></svg></span><span class="b-name">농협은행 <b>김문중</b></span><span class="b-tel">010-3121-1311</span></a></li>
+              <li><a href="tel:01062813929" aria-label="단위농협 유철수 010-6281-3929 바로 전화 연결"><span class="b-ico" aria-hidden="true"><svg class="glyph"><use href="#glyph-phone"></use></svg></span><span class="b-name">단위농협 <b>유철수</b></span><span class="b-tel">010-6281-3929</span></a></li>
+              <li><a href="tel:01077336977" aria-label="신협 신우재 010-7733-6977 바로 전화 연결"><span class="b-ico" aria-hidden="true"><svg class="glyph"><use href="#glyph-phone"></use></svg></span><span class="b-name">신협 <b>신우재</b></span><span class="b-tel">010-7733-6977</span></a></li>
+              <li><a href="tel:01088118109" aria-label="삼성생명 최수진 010-8811-8109 바로 전화 연결"><span class="b-ico" aria-hidden="true"><svg class="glyph"><use href="#glyph-phone"></use></svg></span><span class="b-name">삼성생명 <b>최수진</b></span><span class="b-tel">010-8811-8109</span></a></li>
+              <li><a href="tel:01062331481" aria-label="SC제일은행 송정훈 010-6233-1481 바로 전화 연결"><span class="b-ico" aria-hidden="true"><svg class="glyph"><use href="#glyph-phone"></use></svg></span><span class="b-name">SC제일은행 <b>송정훈</b></span><span class="b-tel">010-6233-1481</span></a></li>
             </ul>
           </div>
         </details>
@@ -750,95 +783,75 @@
             </div>
             <div class="kb-block" data-danji="1" hidden>
               <h4 class="kb-title"><span class="n">KB시세</span>상계주공 1단지</h4>
-              <div class="tbl-wrap"><table class="tbl">
-                <colgroup><col style="width:29%"><col style="width:27%"><col style="width:26%"><col style="width:18%"></colgroup>
-                <thead><tr><th>평형 (타입)</th><th class="r">매매 일반</th><th class="r">전세 일반</th><th class="r">전세가율</th></tr></thead>
-                <tbody>
-                  <tr><td><span class="main">14평 · 46타입</span><span class="tiny">46.69/32.39㎡</span></td><td class="r"><span class="main">3억 9,500</span><span class="tiny">범위 3.75억~4.1억</span></td><td class="r"><span class="main">1억 9,000</span><span class="tiny">월세 1,000 / 63~73</span></td><td class="r main">48.1%</td></tr>
-                  <tr><td><span class="main">18평 · 59타입</span><span class="chg">매매 ▲1,500</span><span class="tiny">59.53/41.3㎡</span></td><td class="r"><span class="main">5억 6,500</span><span class="tiny">범위 5.3억~5.8억</span></td><td class="r"><span class="main">2억 4,000</span><span class="tiny">월세 1,000 / 75~83</span></td><td class="r main">42.5%</td></tr>
-                  <tr><td><span class="main">21평 · 67타입</span><span class="tiny">67.89/62.17㎡</span></td><td class="r"><span class="main">5억 9,000</span><span class="tiny">범위 5.6억~6.2억</span></td><td class="r"><span class="main">2억 6,000</span><span class="tiny">월세 2,000 / 70~83</span></td><td class="r main">44.1%</td></tr>
-                  <tr><td><span class="main">21평 · 68타입</span><span class="tiny">68.78/49.94㎡</span></td><td class="r"><span class="main">6억</span><span class="tiny">범위 5.85억~6.4억</span></td><td class="r"><span class="main">2억 6,500</span><span class="tiny">월세 2,000 / 70~83</span></td><td class="r main">44.2%</td></tr>
-                  <tr><td><span class="main">23평 · 76B타입</span><span class="tiny">76.68/59.28㎡</span></td><td class="r"><span class="main">6억 7,000</span><span class="tiny">범위 6.5억~6.9억</span></td><td class="r"><span class="main">3억 2,500</span><span class="tiny">월세 3,000 / 100~118</span></td><td class="r main">48.5%</td></tr>
-                  <tr><td><span class="main">24평 · 78B타입</span><span class="tiny">78.53/71.89㎡</span></td><td class="r"><span class="main">7억</span><span class="tiny">범위 6.65억~7.4억</span></td><td class="r"><span class="main">3억 7,000</span><span class="tiny">월세 3,000 / 100~118</span></td><td class="r main">52.9%</td></tr>
-                  <tr><td><span class="main">24평 · 80A타입</span><span class="tiny">80.26/58.01㎡</span></td><td class="r"><span class="main">7억 2,000</span><span class="tiny">범위 7억~7.4억</span></td><td class="r"><span class="main">3억 5,500</span><span class="tiny">월세 3,000 / 110~120</span></td><td class="r main">49.3%</td></tr>
-                  <tr><td><span class="main">25평 · 83타입</span><span class="tiny">83.88/60.5㎡</span></td><td class="r"><span class="main">6억 1,000</span><span class="tiny">범위 5.85억~6.35억</span></td><td class="r"><span class="main">3억 3,500</span><span class="tiny">월세 3,000 / 110~120</span></td><td class="r main">54.9%</td></tr>
-                  <tr><td><span class="main">28평 · 92B타입</span><span class="tiny">92.21/84.41㎡</span></td><td class="r"><span class="main">7억 3,500</span><span class="tiny">범위 6.95억~8억</span></td><td class="r"><span class="main">4억 2,000</span><span class="tiny">월세 5,000 / 113~120</span></td><td class="r main">57.1%</td></tr>
-                  <tr><td><span class="main">29평 · 95A타입</span><span class="tiny">95.47/68.86㎡</span></td><td class="r"><span class="main">7억</span><span class="tiny">범위 6.5억~7.5억</span></td><td class="r"><span class="main">3억 7,500</span><span class="tiny">월세 5,000 / 105~120</span></td><td class="r main">53.6%</td></tr>
-                </tbody>
-              </table></div>
+              <div class="kb-list">
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">14평 · 46타입</span><span class="kb-ratio">전세가율 48.1%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">3억 9,500</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">1억 9,000</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">18평 · 59타입</span><span class="kb-chg">매매 ▲1,500</span><span class="kb-ratio">전세가율 42.5%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">5억 6,500</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">2억 4,000</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">21평 · 67타입</span><span class="kb-ratio">전세가율 44.1%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">5억 9,000</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">2억 6,000</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">21평 · 68타입</span><span class="kb-ratio">전세가율 44.2%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">6억</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">2억 6,500</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">23평 · 76B타입</span><span class="kb-ratio">전세가율 48.5%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">6억 7,000</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">3억 2,500</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">24평 · 78B타입</span><span class="kb-ratio">전세가율 52.9%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">7억</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">3억 7,000</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">24평 · 80A타입</span><span class="kb-ratio">전세가율 49.3%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">7억 2,000</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">3억 5,500</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">25평 · 83타입</span><span class="kb-ratio">전세가율 54.9%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">6억 1,000</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">3억 3,500</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">28평 · 92B타입</span><span class="kb-ratio">전세가율 57.1%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">7억 3,500</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">4억 2,000</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">29평 · 95A타입</span><span class="kb-ratio">전세가율 53.6%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">7억</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">3억 7,500</span></div></div></div>
+              </div>
             </div>
             <div class="kb-block" data-danji="2" hidden>
               <h4 class="kb-title"><span class="n">KB시세</span>상계주공 2단지</h4>
-              <div class="tbl-wrap"><table class="tbl">
-                <colgroup><col style="width:29%"><col style="width:27%"><col style="width:26%"><col style="width:18%"></colgroup>
-                <thead><tr><th>평형 (타입)</th><th class="r">매매 일반</th><th class="r">전세 일반</th><th class="r">전세가율</th></tr></thead>
-                <tbody>
-                  <tr><td><span class="main">14평 · 45타입</span><span class="tiny">45.95/32.39㎡</span></td><td class="r"><span class="main">4억 1,000</span><span class="tiny">범위 3.95억~4.4억</span></td><td class="r"><span class="main">2억</span><span class="tiny">월세 1,000 / 70~83</span></td><td class="r main">48.8%</td></tr>
-                  <tr><td><span class="main">17평 · 54타입</span><span class="chg">전세 ▲500</span><span class="tiny">54.56/46.04㎡</span></td><td class="r"><span class="main">5억 2,000</span><span class="tiny">범위 4.95억~5.5억</span></td><td class="r"><span class="main">2억 3,000</span><span class="tiny">월세 1,000 / 83~93</span></td><td class="r main">44.2%</td></tr>
-                  <tr><td><span class="main">18평 · 58C타입</span><span class="tiny">58.59/41.3㎡</span></td><td class="r"><span class="main">5억 6,500</span><span class="tiny">범위 5.35억~6억</span></td><td class="r"><span class="main">2억 5,000</span><span class="tiny">월세 1,000 / 83~93</span></td><td class="r main">44.2%</td></tr>
-                  <tr><td><span class="main">21평 · 70A타입</span><span class="tiny">70.13/59.18㎡</span></td><td class="r"><span class="main">5억 9,500</span><span class="tiny">범위 5.65억~6.2억</span></td><td class="r"><span class="main">2억 6,500</span><span class="tiny">월세 2,000 / 85~90</span></td><td class="r main">44.5%</td></tr>
-                  <tr><td><span class="main">23평 · 76A타입</span><span class="tiny">76.68/59.39㎡</span></td><td class="r"><span class="main">6억 9,500</span><span class="tiny">범위 6.7억~7.15억</span></td><td class="r"><span class="main">3억 3,000</span><span class="tiny">월세 2,000 / 113~123</span></td><td class="r main">47.5%</td></tr>
-                  <tr><td><span class="main">24평 · 78B타입</span><span class="tiny">78.53/71.89㎡</span></td><td class="r"><span class="main">7억</span><span class="tiny">범위 6.8억~7.15억</span></td><td class="r"><span class="main">3억 3,000</span><span class="tiny">월세 2,000 / 105~115</span></td><td class="r main">47.1%</td></tr>
-                  <tr><td><span class="main">24평 · 80A타입</span><span class="tiny">80.26/58.01㎡</span></td><td class="r"><span class="main">7억 3,000</span><span class="tiny">범위 7.1억~7.6억</span></td><td class="r"><span class="main">3억 5,500</span><span class="tiny">월세 2,000 / 115~125</span></td><td class="r main">48.6%</td></tr>
-                  <tr><td><span class="main">25평 · 83B타입</span><span class="tiny">83.79/60.5㎡</span></td><td class="r"><span class="main">6억 9,000</span><span class="tiny">범위 6.65억~7.15억</span></td><td class="r"><span class="main">3억 2,000</span><span class="tiny">월세 2,000 / 115~125</span></td><td class="r main">46.4%</td></tr>
-                  <tr><td><span class="main">28평 · 92타입</span><span class="tiny">92.21/84.41㎡</span></td><td class="r"><span class="main">7억 6,000</span><span class="tiny">범위 7.4억~7.85억</span></td><td class="r"><span class="main">3억 6,000</span><span class="tiny">월세 5,000 / 93~108</span></td><td class="r main">47.4%</td></tr>
-                  <tr><td><span class="main">29평 · 95타입</span><span class="tiny">95.47/68.86㎡</span></td><td class="r"><span class="main">8억 1,000</span><span class="tiny">범위 7.85억~8.3억</span></td><td class="r"><span class="main">4억</span><span class="tiny">월세 5,000 / 120~135</span></td><td class="r main">49.4%</td></tr>
-                </tbody>
-              </table></div>
+              <div class="kb-list">
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">14평 · 45타입</span><span class="kb-ratio">전세가율 48.8%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">4억 1,000</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">2억</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">17평 · 54타입</span><span class="kb-chg">전세 ▲500</span><span class="kb-ratio">전세가율 44.2%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">5억 2,000</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">2억 3,000</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">18평 · 58C타입</span><span class="kb-ratio">전세가율 44.2%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">5억 6,500</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">2억 5,000</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">21평 · 70A타입</span><span class="kb-ratio">전세가율 44.5%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">5억 9,500</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">2억 6,500</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">23평 · 76A타입</span><span class="kb-ratio">전세가율 47.5%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">6억 9,500</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">3억 3,000</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">24평 · 78B타입</span><span class="kb-ratio">전세가율 47.1%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">7억</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">3억 3,000</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">24평 · 80A타입</span><span class="kb-ratio">전세가율 48.6%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">7억 3,000</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">3억 5,500</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">25평 · 83B타입</span><span class="kb-ratio">전세가율 46.4%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">6억 9,000</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">3억 2,000</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">28평 · 92타입</span><span class="kb-ratio">전세가율 47.4%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">7억 6,000</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">3억 6,000</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">29평 · 95타입</span><span class="kb-ratio">전세가율 49.4%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">8억 1,000</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">4억</span></div></div></div>
+              </div>
             </div>
             <div class="kb-block" data-danji="3" hidden>
               <h4 class="kb-title"><span class="n">KB시세</span>상계주공 3단지</h4>
-              <div class="tbl-wrap"><table class="tbl">
-                <colgroup><col style="width:29%"><col style="width:27%"><col style="width:26%"><col style="width:18%"></colgroup>
-                <thead><tr><th>평형 (타입)</th><th class="r">매매 일반</th><th class="r">전세 일반</th><th class="r">전세가율</th></tr></thead>
-                <tbody>
-                  <tr><td><span class="main">14평 · 45타입</span><span class="tiny">45.95/32.39㎡</span></td><td class="r"><span class="main">5억 500</span><span class="tiny">범위 4.85억~5.3억</span></td><td class="r"><span class="main">2억</span><span class="tiny">월세 1,000 / 73~80</span></td><td class="r main">39.6%</td></tr>
-                  <tr><td><span class="main">18평 · 58C타입</span><span class="tiny">58.59/41.3㎡</span></td><td class="r"><span class="main">6억 2,500</span><span class="tiny">범위 6억~6.5억</span></td><td class="r"><span class="main">2억 3,500</span><span class="tiny">월세 1,000 / 90~100</span></td><td class="r main">37.6%</td></tr>
-                  <tr><td><span class="main">21평 · 67타입</span><span class="tiny">67.89/62.17㎡</span></td><td class="r"><span class="main">6억 3,000</span><span class="tiny">범위 6.05억~6.5억</span></td><td class="r"><span class="main">2억 4,000</span><span class="tiny">월세 2,000 / 85~90</span></td><td class="r main">38.1%</td></tr>
-                  <tr><td><span class="main">23평 · 76B타입</span><span class="tiny">76.68/59.28㎡</span></td><td class="r"><span class="main">8억 2,000</span><span class="tiny">범위 7.8억~8.55억</span></td><td class="r"><span class="main">3억 7,500</span><span class="tiny">월세 2,000 / 130~150</span></td><td class="r main">45.7%</td></tr>
-                  <tr><td><span class="main">24평 · 78D타입</span><span class="tiny">78.22/71.89㎡</span></td><td class="r"><span class="main">8억 2,000</span><span class="tiny">범위 7.8억~8.55억</span></td><td class="r"><span class="main">3억 6,000</span><span class="tiny">월세 2,000 / 130~150</span></td><td class="r main">43.9%</td></tr>
-                  <tr><td><span class="main">24평 · 80타입</span><span class="chg">매매 ▼500</span><span class="tiny">80.26/58.01㎡</span></td><td class="r"><span class="main">8억 4,500</span><span class="tiny">범위 8.25억~8.7억</span></td><td class="r"><span class="main">3억 8,000</span><span class="tiny">월세 2,000 / 130~150</span></td><td class="r main">45%</td></tr>
-                  <tr><td><span class="main">25평 · 83타입</span><span class="chg">매매 ▼500</span><span class="tiny">83.79/60.5㎡</span></td><td class="r"><span class="main">8억 4,500</span><span class="tiny">범위 8.05억~8.7억</span></td><td class="r"><span class="main">3억 8,000</span><span class="tiny">월세 2,000 / 128~143</span></td><td class="r main">45%</td></tr>
-                  <tr><td><span class="main">28평 · 91타입</span><span class="tiny">91.85/84.41㎡</span></td><td class="r"><span class="main">8억 8,000</span><span class="tiny">범위 8.6억~9억</span></td><td class="r"><span class="main">3억 9,500</span><span class="tiny">월세 5,000 / 130~140</span></td><td class="r main">44.9%</td></tr>
-                  <tr><td><span class="main">29평 · 95타입</span><span class="tiny">95.34/68.86㎡</span></td><td class="r"><span class="main">8억 8,000</span><span class="tiny">범위 8.6억~9억</span></td><td class="r"><span class="main">3억 9,000</span><span class="tiny">월세 5,000 / 125~140</span></td><td class="r main">44.3%</td></tr>
-                  <tr><td><span class="main">30평 · 97A타입</span><span class="tiny">97.81/73.94㎡</span></td><td class="r"><span class="main">10억 2,500</span><span class="tiny">범위 9.6억~10.85억</span></td><td class="r"><span class="main">4억 1,500</span><span class="tiny">월세 5,000 / 130~150</span></td><td class="r main">40.5%</td></tr>
-                  <tr><td><span class="main">30평 · 99B타입</span><span class="tiny">99.47/75.2㎡</span></td><td class="r"><span class="main">10억 4,500</span><span class="tiny">범위 9.8억~11.05억</span></td><td class="r"><span class="main">4억 1,500</span><span class="tiny">월세 5,000 / 130~150</span></td><td class="r main">39.7%</td></tr>
-                  <tr><td><span class="main">34평 · 111A타입</span><span class="tiny">111.38/84.2㎡</span></td><td class="r"><span class="main">11억 2,000</span><span class="tiny">범위 10.6억~11.75억</span></td><td class="r"><span class="main">4억 5,500</span><span class="tiny">월세 5,000 / 140~160</span></td><td class="r main">40.6%</td></tr>
-                </tbody>
-              </table></div>
+              <div class="kb-list">
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">14평 · 45타입</span><span class="kb-ratio">전세가율 39.6%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">5억 500</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">2억</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">18평 · 58C타입</span><span class="kb-ratio">전세가율 37.6%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">6억 2,500</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">2억 3,500</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">21평 · 67타입</span><span class="kb-ratio">전세가율 38.1%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">6억 3,000</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">2억 4,000</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">23평 · 76B타입</span><span class="kb-ratio">전세가율 45.7%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">8억 2,000</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">3억 7,500</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">24평 · 78D타입</span><span class="kb-ratio">전세가율 43.9%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">8억 2,000</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">3억 6,000</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">24평 · 80타입</span><span class="kb-chg">매매 ▼500</span><span class="kb-ratio">전세가율 45%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">8억 4,500</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">3억 8,000</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">25평 · 83타입</span><span class="kb-chg">매매 ▼500</span><span class="kb-ratio">전세가율 45%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">8억 4,500</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">3억 8,000</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">28평 · 91타입</span><span class="kb-ratio">전세가율 44.9%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">8억 8,000</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">3억 9,500</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">29평 · 95타입</span><span class="kb-ratio">전세가율 44.3%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">8억 8,000</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">3억 9,000</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">30평 · 97A타입</span><span class="kb-ratio">전세가율 40.5%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">10억 2,500</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">4억 1,500</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">30평 · 99B타입</span><span class="kb-ratio">전세가율 39.7%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">10억 4,500</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">4억 1,500</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">34평 · 111A타입</span><span class="kb-ratio">전세가율 40.6%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">11억 2,000</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">4억 5,500</span></div></div></div>
+              </div>
             </div>
             <div class="kb-block" data-danji="4">
               <h4 class="kb-title"><span class="n">KB시세</span>상계주공 4단지</h4>
-              <div class="tbl-wrap"><table class="tbl">
-                <colgroup><col style="width:29%"><col style="width:27%"><col style="width:26%"><col style="width:18%"></colgroup>
-                <thead><tr><th>평형 (타입)</th><th class="r">매매 일반</th><th class="r">전세 일반</th><th class="r">전세가율</th></tr></thead>
-                <tbody>
-                  <tr><td><span class="main">13평 · 45타입</span><span class="chg">전세 ▲1,000</span><span class="tiny">45.95/32.39㎡</span></td><td class="r"><span class="main">4억</span><span class="tiny">범위 3.7억~4.3억</span></td><td class="r"><span class="main">2억</span><span class="tiny">월세 1,000 / 68~78</span></td><td class="r main">50%</td></tr>
-                  <tr><td><span class="main">17평 · 58C타입</span><span class="chg">매매 ▲1,500</span><span class="tiny">58.59/41.3㎡</span></td><td class="r"><span class="main">5억 7,000</span><span class="tiny">범위 5.15억~6억</span></td><td class="r"><span class="main">2억 9,000</span><span class="tiny">월세 1,000 / 78~88</span></td><td class="r main">50.9%</td></tr>
-                  <tr><td><span class="main">20평 · 69타입</span><span class="chg">매매 ▲500</span><span class="tiny">69.05/49.94㎡</span></td><td class="r"><span class="main">6억 6,000</span><span class="tiny">범위 6.35억~6.85억</span></td><td class="r"><span class="main">3억</span><span class="tiny">월세 2,000 / 83~88</span></td><td class="r main">45.5%</td></tr>
-                  <tr><td><span class="main">24평 · 80타입</span><span class="tiny">80.26/58.01㎡</span></td><td class="r"><span class="main">7억</span><span class="tiny">범위 6.8억~7.2억</span></td><td class="r"><span class="main">3억 5,000</span><span class="tiny">월세 2,000 / 93~100</span></td><td class="r main">50%</td></tr>
-                  <tr><td><span class="main">23평 · 76B타입</span><span class="chg">전세 ▲1,000</span><span class="tiny">76.68/59.28㎡</span></td><td class="r"><span class="main">7억</span><span class="tiny">범위 6.8억~7.2억</span></td><td class="r"><span class="main">3억 5,000</span><span class="tiny">월세 2,000 / 93~100</span></td><td class="r main">50%</td></tr>
-                  <tr><td><span class="main">26평 · 88타입</span><span class="tiny">88.21/62.1㎡</span></td><td class="r"><span class="main">7억 2,000</span><span class="tiny">범위 7억~7.4억</span></td><td class="r"><span class="main">3억 8,000</span><span class="tiny">월세 2,000 / 95~103</span></td><td class="r main">52.8%</td></tr>
-                  <tr><td><span class="main">29평 · 97A타입</span><span class="chg">전세 ▲1,500</span><span class="tiny">97.81/73.94㎡</span></td><td class="r"><span class="main">8억 2,000</span><span class="tiny">범위 7.9억~8.4억</span></td><td class="r"><span class="main">4억 4,500</span><span class="tiny">월세 5,000 / 95~108</span></td><td class="r main">54.3%</td></tr>
-                  <tr><td><span class="main">30평 · 99B타입</span><span class="chg">전세 ▲1,500</span><span class="tiny">99.47/75.2㎡</span></td><td class="r"><span class="main">8억 3,000</span><span class="tiny">범위 8.05억~8.5억</span></td><td class="r"><span class="main">4억 4,500</span><span class="tiny">월세 5,000 / 95~108</span></td><td class="r main">53.6%</td></tr>
-                  <tr><td><span class="main">33평 · 111B타입</span><span class="chg">전세 ▲3,500</span><span class="tiny">111.38/84.38㎡</span></td><td class="r"><span class="main">8억 5,000</span><span class="tiny">범위 8.3억~8.75억</span></td><td class="r"><span class="main">4억 8,500</span><span class="tiny">월세 10,000 / 125~135</span></td><td class="r main">57.1%</td></tr>
-                  <tr><td><span class="main">35평 · 118타입</span><span class="chg">전세 ▲3,000</span><span class="tiny">118.89/83.7㎡</span></td><td class="r"><span class="main">8억 6,000</span><span class="tiny">범위 8.35억~8.8억</span></td><td class="r"><span class="main">4억 9,000</span><span class="tiny">월세 10,000 / 125~135</span></td><td class="r main">57%</td></tr>
-                </tbody>
-              </table></div>
+              <div class="kb-list">
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">13평 · 45타입</span><span class="kb-chg">전세 ▲1,000</span><span class="kb-ratio">전세가율 50%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">4억</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">2억</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">17평 · 58C타입</span><span class="kb-chg">매매 ▲1,500</span><span class="kb-ratio">전세가율 50.9%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">5억 7,000</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">2억 9,000</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">20평 · 69타입</span><span class="kb-chg">매매 ▲500</span><span class="kb-ratio">전세가율 45.5%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">6억 6,000</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">3억</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">24평 · 80타입</span><span class="kb-ratio">전세가율 50%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">7억</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">3억 5,000</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">23평 · 76B타입</span><span class="kb-chg">전세 ▲1,000</span><span class="kb-ratio">전세가율 50%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">7억</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">3억 5,000</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">26평 · 88타입</span><span class="kb-ratio">전세가율 52.8%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">7억 2,000</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">3억 8,000</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">29평 · 97A타입</span><span class="kb-chg">전세 ▲1,500</span><span class="kb-ratio">전세가율 54.3%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">8억 2,000</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">4억 4,500</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">30평 · 99B타입</span><span class="kb-chg">전세 ▲1,500</span><span class="kb-ratio">전세가율 53.6%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">8억 3,000</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">4억 4,500</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">33평 · 111B타입</span><span class="kb-chg">전세 ▲3,500</span><span class="kb-ratio">전세가율 57.1%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">8억 5,000</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">4억 8,500</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">35평 · 118타입</span><span class="kb-chg">전세 ▲3,000</span><span class="kb-ratio">전세가율 57%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">8억 6,000</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">4억 9,000</span></div></div></div>
+              </div>
             </div>
             <div class="kb-block" data-danji="6" hidden>
               <h4 class="kb-title"><span class="n">KB시세</span>상계주공 6단지</h4>
-              <div class="tbl-wrap"><table class="tbl">
-                <colgroup><col style="width:29%"><col style="width:27%"><col style="width:26%"><col style="width:18%"></colgroup>
-                <thead><tr><th>평형 (타입)</th><th class="r">매매 일반</th><th class="r">전세 일반</th><th class="r">전세가율</th></tr></thead>
-                <tbody>
-                  <tr><td><span class="main">14평 · 45타입</span><span class="tiny">45.95/32.39㎡</span></td><td class="r"><span class="main">5억</span><span class="tiny">범위 4.8억~5.2억</span></td><td class="r"><span class="main">1억 8,500</span><span class="tiny">월세 1,000 / 85~95</span></td><td class="r main">37%</td></tr>
-                  <tr><td><span class="main">17평 · 57A타입</span><span class="chg">전세 ▲1,000</span><span class="tiny">57.14/41.3㎡</span></td><td class="r"><span class="main">6억 5,500</span><span class="tiny">범위 6.3억~6.8억</span></td><td class="r"><span class="main">2억 4,500</span><span class="tiny">월세 1,000 / 100~110</span></td><td class="r main">37.4%</td></tr>
-                  <tr><td><span class="main">21평 · 69타입</span><span class="chg">전세 ▲500</span><span class="tiny">69.05/49.94㎡</span></td><td class="r"><span class="main">7억 500</span><span class="tiny">범위 6.7억~7.4억</span></td><td class="r"><span class="main">3억</span><span class="tiny">월세 2,000 / 120~130</span></td><td class="r main">42.6%</td></tr>
-                  <tr><td><span class="main">23평 · 76B타입</span><span class="tiny">76.68/59.28㎡</span></td><td class="r"><span class="main">8억 2,500</span><span class="tiny">범위 7.85억~8.55억</span></td><td class="r"><span class="main">3억 8,000</span><span class="tiny">월세 2,000 / 150~160</span></td><td class="r main">46.1%</td></tr>
-                  <tr><td><span class="main">24평 · 80타입</span><span class="chg">전세 ▲1,500</span><span class="tiny">80.26/58.01㎡</span></td><td class="r"><span class="main">8억 2,500</span><span class="tiny">범위 7.85억~8.55억</span></td><td class="r"><span class="main">3억 8,000</span><span class="tiny">월세 2,000 / 150~160</span></td><td class="r main">46.1%</td></tr>
-                </tbody>
-              </table></div>
+              <div class="kb-list">
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">14평 · 45타입</span><span class="kb-ratio">전세가율 37%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">5억</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">1억 8,500</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">17평 · 57A타입</span><span class="kb-chg">전세 ▲1,000</span><span class="kb-ratio">전세가율 37.4%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">6억 5,500</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">2억 4,500</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">21평 · 69타입</span><span class="kb-chg">전세 ▲500</span><span class="kb-ratio">전세가율 42.6%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">7억 500</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">3억</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">23평 · 76B타입</span><span class="kb-ratio">전세가율 46.1%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">8억 2,500</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">3억 8,000</span></div></div></div>
+                <div class="kb-row"><div class="kb-head"><span class="kb-typ">24평 · 80타입</span><span class="kb-chg">전세 ▲1,500</span><span class="kb-ratio">전세가율 46.1%</span></div><div class="kb-vals"><div class="kb-val"><span class="kb-k">매매 일반</span><span class="kb-v">8억 2,500</span></div><div class="kb-val"><span class="kb-k">전세 일반</span><span class="kb-v">3억 8,000</span></div></div></div>
+              </div>
             </div>
             <div class="note-box">KB부동산 주간 시세 · 2026-12-14 기준 · 단위 만 원</div>
           </div>

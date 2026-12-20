@@ -340,9 +340,9 @@
     <p class="hero-sub">상계동 내집마련 60분 무료 커피 브리핑</p>
     <p class="lead">무작정 집 보러 다니기 전에, 60분만 들어 보세요. 유료 강의에서 다루는 핵심만 골라 상계주공 현장 기준으로 정리했습니다.</p>
     <ul class="facts">
-      <li>오프라인 소규모 6~10명</li>
+      <li>소규모 오프라인</li>
       <li>스타벅스 음료 제공</li>
-      <li>유료 강의급 실전 60분</li>
+      <li>유료 강의급 60분</li>
       <li>참가비 무료</li>
     </ul>
     <a class="call-big" href="#apply">무료 특강 신청하기 <span class="arrow" aria-hidden="true">↓</span></a>
@@ -664,8 +664,8 @@
     phoneEl.value = formatPhone(digits);
     lastMsg = compose();
     resMsg.textContent = lastMsg;
-    refreshResult();
     result.hidden = false;
+    refreshResult();
     copyBtn.textContent = COPY_LABEL;
     copyBtn.classList.remove('done');
     result.scrollIntoView({ behavior: 'smooth', block: 'start' });

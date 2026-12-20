@@ -16,6 +16,7 @@
         .header .sub-date { font-size: 14px; font-weight: 800; color: #4a5568; margin-bottom: 3px; display: block; }
         .header h1 { font-size: 28px; font-weight: 900; color: #1a202c; letter-spacing: -1px; margin-bottom: 4px; }
         .header .sub-contact { font-size: 16px; font-weight: 800; color: #2d3748; display: block; letter-spacing: -0.3px; }
+        .sd-mob { display: none; }
         
         .card { background: white; border-radius: 12px; padding: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 15px; border: 1px solid var(--border); }
         .input-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px; }
@@ -99,6 +100,18 @@
 
         /* 모바일 세로 화면 전용 (PC·인쇄 양식은 그대로 유지) */
         @media screen and (max-width: 720px) {
+            /* 헤더 제목: 모바일에서 단어 중간에서 꺾이지 않고 한 줄씩 깔끔하게 */
+            .header { margin-bottom: 14px; }
+            .header .sub-date { font-size: 13px; line-height: 1.45; margin-bottom: 5px; letter-spacing: -0.2px; word-break: keep-all; }
+            .sd-pc { display: none; }
+            .sd-mob { display: block; }
+            .sd-mob small { display: block; font-size: 12px; font-weight: 700; color: #4a5568; margin-top: 1px; letter-spacing: -0.1px; }
+            .header h1 { font-size: clamp(18px, 5.9vw, 28px); line-height: 1.25; letter-spacing: -0.6px; margin-bottom: 3px; word-break: keep-all; }
+            .header .sub-contact { font-size: clamp(14.5px, 4.45vw, 16px); letter-spacing: -0.2px; word-break: keep-all; }
+            .qp-head { flex-direction: column; align-items: flex-start; gap: 1px; }
+            .qp-note { text-align: left; }
+            .section-title, .guide-title, .res-title, .loan-name { word-break: keep-all; }
+
             .input-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
             .input-box { min-width: 0; }
             .input-grid input { min-width: 0; }
@@ -189,7 +202,7 @@
 
 <div class="container">
     <div class="header">
-        <span class="sub-date">2026년 12월 최신 규제 (가계부채 대책·스트레스 DSR 3단계) 반영 / 2026. 12월 최신 금리 기준</span>
+        <span class="sub-date"><span class="sd-pc">2026년 12월 최신 규제 (가계부채 대책·스트레스 DSR 3단계) 반영 / 2026. 12월 최신 금리 기준</span><span class="sd-mob">2026년 12월 최신 규제·금리 기준<small>가계부채 대책·스트레스 DSR 3단계 반영</small></span></span>
         <h1>내집마련 실전 자금 분석 리포트</h1>
         <span class="sub-contact">호랑이부동산 송이소장 010-7654-8899</span>
     </div>

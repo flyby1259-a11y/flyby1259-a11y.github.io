@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>apt v4 top (390 x full) preview</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #CFCBC5; }
+  #wrap { position: absolute; left: 20px; top: 20px; width: 390px; height: 844px; overflow: hidden; background: #fff; box-shadow: 0 4px 18px rgba(0,0,0,.25); }
+  iframe { display: block; width: 390px; height: 844px; border: 0; }
+</style>
+</head>
+<body>
+<div id="wrap"><iframe id="f" src="index.html" title="sample top preview" scrolling="no"></iframe></div>
+<script>
+(function(){
+  var f=document.getElementById('f'), w=document.getElementById('wrap');
+  function fit(){ try { var d=f.contentDocument; if(!d||!d.documentElement) return; var h=d.documentElement.scrollHeight; if(h>900){ f.style.height=h+'px'; w.style.height=h+'px'; document.title='apt v4 top 390x'+h; } } catch(e){} }
+  f.addEventListener('load', function(){ fit(); try { f.contentDocument.fonts.ready.then(fit); } catch(e){} setTimeout(fit,700); setTimeout(fit,1800); });
+})();
+</script>
+</body>
+</html>

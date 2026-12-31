@@ -348,9 +348,20 @@
   .chk-group-title.mint::before { background: var(--mint); }
   .chk-group-note { margin: 0 0 4px 12px; font-size: 12.5px; font-weight: 600; line-height: 1.55; color: var(--quiet); }
   .chk-list { list-style: none; margin: 0; padding: 0; }
-  .chk-item { display: flex; align-items: flex-start; gap: 10px; padding: 13px 0; border-top: 1px solid #F3EADF; }
+  .chk-item { display: flex; align-items: flex-start; gap: 10px; padding: 13px 0; border-top: 1px solid #F3EADF; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .chk-item:first-child { border-top: 0; }
-  .chk-mark { flex: none; width: 20px; height: 20px; margin-top: 2px; border-radius: 6px; border: 1.8px solid #E5CDB5; background: #FFFDF8; }
+  .chk-mark { position: relative; flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 7px; border: 1.8px solid #E5CDB5; background: #FFFDF8; transition: background .12s, border-color .12s; }
+  .chk-item.done .chk-mark { background: var(--orange); border-color: var(--orange); }
+  .chk-item.done .chk-mark::after { content: "✓"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-size: 13px; font-weight: 900; line-height: 1; }
+  .chk-item.done .chk-title { color: var(--quiet); text-decoration: line-through; }
+  .chk-item.done .chk-text { opacity: .65; }
+  .rm-list { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 8px; }
+  .rm-item { padding: 11px 13px; border-radius: 14px; background: var(--fill); border: 1px solid #F3EADF; }
+  .rm-top { display: flex; align-items: center; gap: 7px; margin: 0 0 3px; }
+  .rm-no { flex: none; width: 20px; height: 20px; border-radius: 999px; background: var(--orange); color: #FFFFFF; font-size: 11.5px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; }
+  .rm-name { font-size: 14px; font-weight: 800; color: var(--text); line-height: 1.4; }
+  .rm-desc { margin: 0; font-size: 13px; line-height: 1.58; color: #4A4038; }
+  .rm-tip { margin: 3px 0 0; font-size: 12.5px; font-weight: 700; line-height: 1.5; color: var(--orange-deep); }
   .chk-body { flex: 1 1 auto; min-width: 0; }
   .chk-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 7px; }
   .chk-title { margin: 0; font-size: 14.5px; font-weight: 800; line-height: 1.45; letter-spacing: -0.01em; }
@@ -625,11 +636,63 @@
             <span class="acc-arrow" aria-hidden="true">+</span>
           </summary>
           <div class="acc-body">
-            <div class="g-row">
-              <p class="g-k">13~17평 소형 · 6억대</p>
-              <p class="g-v">생애최초 LTV 70% 기준 <b>초기 필요 현금 약 2억 원</b> · 이주 시점(약 6~8년 뒤) 추가 <b>약 1억 원</b></p>
-            </div>
-            <div class="g-row">
+            <h3 class="sub-h">자금 투입 순서 (소형 6억대 · 생애최초 예시)</h3>
+            <ol class="rm-list">
+              <li class="rm-item">
+                <div class="rm-top"><span class="rm-no">1</span><span class="rm-name">매수 시점 — 초기 필요 현금 약 2억 원</span></div>
+                <p class="rm-desc">생애최초 LTV 70% 최대 4.2억 대출 + 자기자본 1억 8,000만 + 부대비용 약 1,250만</p>
+              </li>
+              <li class="rm-item">
+                <div class="rm-top"><span class="rm-no">2</span><span class="rm-name">이주 시점 (약 6~8년 뒤) — 추가 약 1억 원</span></div>
+                <p class="rm-desc">이주비대출(LTV 40% · 연 3%대) + 시공사 추가 금리 연 5~7%</p>
+              </li>
+              <li class="rm-item">
+                <div class="rm-top"><span class="rm-no">3</span><span class="rm-name">준공 · 입주 시 — 선택지 결정</span></div>
+                <p class="rm-desc">실거주 / 전세 활용(잔금 충당) / 보존등기 후 비과세 요건 충족 시 매도</p>
+              </li>
+            </ol>
+            <h3 class="sub-h">재건축 진행 8단계 순서</h3>
+            <ol class="rm-list">
+              <li class="rm-item">
+                <div class="rm-top"><span class="rm-no">1</span><span class="rm-name">추진위원회 승인</span></div>
+                <p class="rm-desc">주민 동의 후 추진 주체 구성 (안전진단 통과 이후)</p>
+                <p class="rm-tip">자유롭게 매매 가능</p>
+              </li>
+              <li class="rm-item">
+                <div class="rm-top"><span class="rm-no">2</span><span class="rm-name">정비구역 지정 · 정비계획 고시</span></div>
+                <p class="rm-desc">용적률·층수·추정 비례율 윤곽 (일반 약 5년 → 신통기획 약 2년)</p>
+                <p class="rm-tip">사업성 보정계수 반영 · 호가 상승 구간</p>
+              </li>
+              <li class="rm-item">
+                <div class="rm-top"><span class="rm-no">3</span><span class="rm-name">조합설립인가 / 신탁사 지정</span></div>
+                <p class="rm-desc">조합(수수료 절감) vs 신탁(초기 속도 빠름·수수료 발생)</p>
+                <p class="rm-tip">투기과열지구 기준 이후 조합원 지위 양도 제한</p>
+              </li>
+              <li class="rm-item">
+                <div class="rm-top"><span class="rm-no">4</span><span class="rm-name">사업시행인가 (약 1~2년)</span></div>
+                <p class="rm-desc">건축심의 · 설계 · 세대수 확정 · 시공사 선정 및 공사비 협의</p>
+              </li>
+              <li class="rm-item">
+                <div class="rm-top"><span class="rm-no">5</span><span class="rm-name">조합원 분양신청 (약 3~6개월)</span></div>
+                <p class="rm-desc">평형 선택 및 구체적 추정 분담금 안내</p>
+                <p class="rm-tip">매수가 + 분담금(총원가) 최종 점검</p>
+              </li>
+              <li class="rm-item">
+                <div class="rm-top"><span class="rm-no">6</span><span class="rm-name">관리처분인가 (약 1~2년)</span></div>
+                <p class="rm-desc">종전자산 감정평가 · 최종 비례율 · 분담금 결정</p>
+                <p class="rm-tip">이주 계획 · 이주비 대출 한도 확인</p>
+              </li>
+              <li class="rm-item">
+                <div class="rm-top"><span class="rm-no">7</span><span class="rm-name">이주 · 철거 및 착공 (약 3~4년)</span></div>
+                <p class="rm-desc">기존 대출 상환 후 이주비 대출 · 일반분양 진행</p>
+                <p class="rm-tip">추가 현금 약 1억 내외 · 이주비 이자</p>
+              </li>
+              <li class="rm-item">
+                <div class="rm-top"><span class="rm-no">8</span><span class="rm-name">준공 · 입주</span></div>
+                <p class="rm-desc">신축 입주 및 잔금·분담금 정산 (실거주·전세·매도 선택)</p>
+              </li>
+            </ol>
+            <div class="g-row" style="margin-top:12px">
               <p class="g-k">비례율 예시</p>
               <p class="g-v">기존 감정가 4억 · 신축 59㎡ 8억 4,000만 가정 → 비례율 100% <b>분담금 4억 4,000만</b> / 110% <b>4억</b></p>
             </div>
@@ -1263,6 +1326,32 @@
     });
   }
   selectChk('buy');
+
+  // 계약 핵심 체크리스트: 눌러서 체크/해제 (기기 저장)
+  var chkStoreKey = 'horangi-chk:' + location.pathname;
+  var chkSaved = {};
+  try { chkSaved = JSON.parse(localStorage.getItem(chkStoreKey) || '{}') || {}; } catch (e) {}
+  var chkItems = document.querySelectorAll('.chk-item');
+  for (var k = 0; k < chkItems.length; k++) {
+    (function (el, idx) {
+      el.setAttribute('role', 'checkbox');
+      el.setAttribute('tabindex', '0');
+      var done = !!chkSaved[idx];
+      if (done) el.classList.add('done');
+      el.setAttribute('aria-checked', done ? 'true' : 'false');
+      function toggle() {
+        var next = !el.classList.contains('done');
+        el.classList.toggle('done', next);
+        el.setAttribute('aria-checked', next ? 'true' : 'false');
+        chkSaved[idx] = next ? 1 : 0;
+        try { localStorage.setItem(chkStoreKey, JSON.stringify(chkSaved)); } catch (e) {}
+      }
+      el.addEventListener('click', toggle);
+      el.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggle(); }
+      });
+    })(chkItems[k], k);
+  }
 
   // 유튜브 쇼츠: 누르면 그 자리에서 바로 재생 (임베드 플레이어)
   function bindShort(card) {

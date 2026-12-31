@@ -103,7 +103,16 @@
     white-space: nowrap;
   }
   .hero h1.brand-title .tiger { font-size: .9em; }
-  .hero-sub { margin: 7px 0 0; font-size: 15px; font-weight: 800; line-height: 1.5; letter-spacing: -0.01em; color: var(--orange-deep); }
+  .hero-sub {
+    margin: 6px 0 0;
+    font-family: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size: clamp(20px, 6.6vw, 34px);
+    font-weight: 400;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--orange-deep);
+    white-space: nowrap;
+  }
   .meta { margin: 10px 0 0; font-size: 13px; font-weight: 700; line-height: 1.45; color: var(--quiet); }
   .lead { margin: 10px 0 0; font-size: 15.5px; line-height: 1.68; color: #42382F; }
 
@@ -482,6 +491,7 @@
   @media (max-width: 350px) {
     .call-big { gap: 5px; }
     .hero h1.brand-title { font-size: 6.9vw; }
+    .hero-sub { font-size: 6.1vw; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; }
